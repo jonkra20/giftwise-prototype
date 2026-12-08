@@ -147,7 +147,7 @@ input{font:inherit;color:inherit}
 .bar i{display:block;height:100%;background:var(--mint);transition:width .5s}
 .setrow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 14px;margin-top:16px}
 .swt{width:52px;height:30px;border-radius:99px;border:2px solid var(--ink);background:var(--line);position:relative;flex:none;transition:background .2s}
-.swt::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:transform .2s}
+.swt::after{content:"";box-sizing:border-box;position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:transform .2s}
 .swt.on{background:var(--mint)}
 .swt.on::after{transform:translateX(22px)}
 
@@ -215,6 +215,22 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
 
 .pw{position:relative;display:block;overflow:hidden}
 .pw>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+
+/* name + tour */
+.nm-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 24px 40px}
+.nm-av{width:96px;height:96px;border-radius:50%;border:2px solid var(--ink);background:var(--sun);box-shadow:var(--sh);display:grid;place-items:center;font:800 44px var(--fd);margin-bottom:10px;transition:transform .2s}
+.nm-av.pop{transform:scale(1.08)}
+.nm-in{width:100%;height:58px;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:0 16px;font:700 20px var(--fd);margin:8px 0 6px}
+.nm-in:focus{outline:3px solid var(--sky);outline-offset:2px}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.tour-top{display:flex;align-items:center;gap:14px;padding:18px 22px 4px}
+.tour-top .skip{font:700 14px var(--fb);color:var(--muted);padding:8px 4px}
+.tour-art{position:relative;border:2px solid var(--ink);border-radius:28px;box-shadow:var(--sh);overflow:hidden;height:310px;background:#fff;margin-top:10px}
+.tour-art>.art{position:absolute;inset:0;width:100%;height:100%}
+.tour-n{font:800 13px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.sheet .grab{touch-action:none;cursor:grab}
+.sheet.drag{transition:none}
 
 /* group */
 .seg{display:flex;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:3px;gap:3px;margin:18px 0 18px}
@@ -308,6 +324,18 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
     </div>
   </section>
 
+  <!-- Name -->
+  <section class="scr" id="s-name" aria-label="Your name">
+    <div class="nm-wrap">
+      <div class="nm-av" id="nameAv" aria-hidden="true">?</div>
+      <h1 class="h1">Hi! What should we call you?</h1>
+      <p class="sub">Your first name is enough. It makes your profile and invite links yours.</p>
+      <input id="nameIn" class="nm-in" type="text" maxlength="16" autocomplete="given-name" autocapitalize="words" placeholder="Your first name" aria-label="Your first name">
+      <button class="btn block" id="nameGo" data-act="nameGo" disabled>Continue</button>
+      <p class="fine">Demo only. Your name stays in this browser tab.</p>
+    </div>
+  </section>
+
   <!-- Onboarding 1 -->
   <section class="scr" id="s-sw1" aria-label="Gift types">
     <div class="obhead"><div class="prog"><i class="on"></i><i></i><i></i></div><span class="count" id="c1">1 / 8</span></div>
@@ -332,6 +360,9 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
 
   <!-- Persona reveal -->
   <section class="scr" id="s-persona" aria-label="Your gift persona"></section>
+
+  <!-- Tour -->
+  <section class="scr" id="s-tour" aria-label="Quick tour"></section>
 
   <!-- Main -->
   <section class="scr" id="s-main" aria-label="GiftWise">
@@ -504,7 +535,7 @@ function itemArt(it){return pic(it.id,it.sc,it.bg)}
 const FR={
   maja:{n:'Maja',c:'#2FD6A3',days:5,likes:['plants','ceramics','books'],dis:['cozy'],tr:{energy:'home',style:'min',value:'sent',plan:'plan',social:'small',taste:'sweet'},facts:[['Coffee order','Oat flat white'],['Ring size','52'],['Favorite color','Forest green'],['Wishlist note','Eyeing a pour-over set']],upd:'3 weeks ago'},
   oskar:{n:'Oskar',c:'#62A8FF',days:23,likes:['experiences','coffee','cozy'],dis:['treats'],tr:{energy:'out',style:'bold',value:'useful',plan:'spont',social:'group',taste:'savory'},facts:[['Coffee order','Double espresso'],['Shirt size','L'],['Favorite color','Orange'],['Wishlist note','Wants to try a sauna and ice dip']],upd:'2 months ago'},
-  mamma:{n:'Mamma',c:'#FF9EC0',days:41,likes:['prints','plants','treats'],dis:['cozy'],tr:{energy:'home',style:'bold',value:'sent',plan:'plan',social:'small',taste:'sweet'},facts:[['Tea order','Cardamom tea'],['Favorite flower','Hyacinths'],['Favorite color','Rose'],['Wishlist note','Needs a new photo album']],upd:'6 weeks ago'}
+  mama:{n:'Mama',c:'#FF9EC0',days:41,likes:['prints','plants','treats'],dis:['cozy'],tr:{energy:'home',style:'bold',value:'sent',plan:'plan',social:'small',taste:'sweet'},facts:[['Tea order','Cardamom tea'],['Favorite flower','Hyacinths'],['Favorite color','Rose'],['Wishlist note','Needs a new photo album']],upd:'6 weeks ago'}
 };
 const SUG={
   viktor:{n:'Viktor',c:'#FFC83D',days:60,likes:['cozy','coffee','experiences'],dis:['books'],tr:{energy:'out',style:'min',value:'useful',plan:'spont',social:'group',taste:'savory'},facts:[['Coffee order','Cold brew'],['Favorite color','Black'],['Wishlist note','Needs better winter gloves']],upd:'yesterday'},
@@ -513,7 +544,7 @@ const SUG={
 [...Object.values(FR),...Object.values(SUG)].forEach(f=>f.persona=makePersona(f.likes,f.tr));
 const getF=id=>FR[id]||SUG[id];
 
-const S={likes:[],dis:[],traits:{},persona:'',visible:true,welcome:true,bonus:0,invited:0,friends:['maja','oskar','mamma'],extra:[],used:false};
+const S={name:'Alex',likes:[],dis:[],traits:{},persona:'',visible:true,welcome:true,bonus:0,invited:0,friends:['maja','oskar','mama'],extra:[],used:false};
 const BONUS=[
   {q:'Surprise gift or wishlist?',a:'Surprise me',b:'Wishlist'},
   {q:'Cut flowers or living plant?',a:'Cut flowers',b:'Living plant'},
@@ -532,7 +563,7 @@ const GR={tab:'ideas',votes:{Maja:['a','a','a'],Oskar:['a','a','b']},chosen:null
     {w:'Oskar',t:'Elin turns 28 on Monday. Around 200 kr each?'},
     {w:'Maja',t:'Fine by me. She keeps talking about trying pottery.'},
     {sys:'GiftWise collated 2 of 4 answers about Elin.'},
-    {w:'Maja',t:'Alex, answer the Elin questions so the picks get sharper.'}
+    {w:'Maja',get t(){return S.name+', answer the Elin questions so the picks get sharper.'}}
   ]};
 
 /* ---------- matching ---------- */
@@ -552,7 +583,7 @@ const pctG=s=>clamp(Math.round(55+s*3.2),50,98);
 function collate(){const w={};Object.values(GR.votes).forEach(v=>v.forEach((o,i)=>LQ[i][o].tags.forEach(t=>w[t]=(w[t]||0)+1)));return w}
 
 /* ---------- helpers ---------- */
-const av=(n,c,cls='')=>`<span class="av ${cls}" style="background:${c}" aria-hidden="true">${n[0]}</span>`;
+const av=(n,c,cls='')=>`<span class="av ${cls}" style="background:${c}" aria-hidden="true">${(n==='You'?S.name:n)[0]}</span>`;
 const tagPill=t=>{const d=TAGS[t];return `<span class="tg ${t==='cozy'?'dk':''}" style="background:${d.bg}">${d.t}</span>`};
 let tt;
 function toast(m){const el=$('#toast');clearTimeout(tt);el.textContent=m;el.classList.add('on');tt=setTimeout(()=>el.classList.remove('on'),2600)}
@@ -623,16 +654,16 @@ function showPersona(){
   const skips=S.dis.length?S.dis.map(x=>`<span class="tg x">${TAGS[x].t}</span>`).join(''):'';
   const lines=['value','plan','social','taste'].filter(k=>t[k]).map(k=>`<div class="kv"><span>${{value:'Gift value',plan:'Planning',social:'People',taste:'Snacks'}[k]}</span><b>${TT[t[k]]}</b></div>`).join('');
   $('#s-persona').innerHTML=`<div class="body"><div class="obhead" style="padding:18px 0 0"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-  <p class="sub" style="margin:20px 0 12px">Your gift persona is ready</p>
+  <p class="sub" style="margin:20px 0 12px">${S.name}, your gift persona is ready</p>
   <div class="pcard pop">${tagArt(top)}<div class="pin"><p class="cap">Friends will see</p><h2 class="h2">${S.persona}</h2><p class="sub">${TT[t.value]||'Open to anything'}. ${TT[t.social]||''}.</p></div></div>
   <h3 class="sec" style="margin-top:24px">Loves</h3><div class="chips">${loves}</div>
   ${skips?`<h3 class="sec" style="margin-top:20px">Not so much</h3><div class="chips">${skips}</div>`:''}
   <h3 class="sec" style="margin-top:24px">Cheat sheet for your gifters</h3><div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${lines}</div>
   <div class="setrow"><div class="grow"><b>Visible to friends</b><p class="sub" style="font-size:13px">Only people you accept can see this.</p></div><button class="swt on" id="vis0" data-act="vis" role="switch" aria-checked="true" aria-label="Visible to friends"></button></div>
   <h3 class="sec">Reward unlocked</h3>
-  <div class="tk"><div class="v">10%<small>off</small></div><div class="t"><b>WELCOME10</b><span class="sub" style="font-size:14px">Your first order with any local maker.</span></div></div>
+  <div class="tk"><div class="v">10%</div><div class="t"><b>WELCOME10</b><span class="sub" style="font-size:14px">Your first order with any local maker.</span></div></div>
   <p class="fine" style="text-align:left;margin-top:14px">Answer 5 bonus questions for 50 kr off. Invite 3 friends for 15% off.</p>
-  <button class="btn block" style="margin-top:18px" data-act="enter">Enter GiftWise</button></div>`;
+  <button class="btn block" style="margin-top:18px" data-act="tour">Continue</button></div>`;
 }
 
 /* ---------- main tabs ---------- */
@@ -644,15 +675,15 @@ function tab(n){
 function itemCard(it){return `<button class="it" data-act="item" data-arg="${it.id}">${itemArt(it)}<div class="tx"><b>${it.n}</b><span>${it.mk}</span><span class="pr">${sek(it.p)}</span></div></button>`}
 function renderHome(){
   const list=[
-    {k:'f',id:'maja',d:5},{k:'g',d:6},{k:'f',id:'oskar',d:23},{k:'f',id:'mamma',d:41}
+    {k:'f',id:'maja',d:5},{k:'g',d:6},{k:'f',id:'oskar',d:23},{k:'f',id:'mama',d:41}
   ].filter(x=>x.k==='g'||S.friends.includes(x.id));
   const rows=list.map(x=>{
-    if(x.k==='g')return `<button class="rc" data-act="group"><span class="av" style="background:var(--sun)">L</span><span class="grow"><span class="nm">Elin, group gift</span><br><span class="ps">${Object.keys(GR.votes).length} of 4 friends answered</span></span>${days(x.d)}</button>`;
+    if(x.k==='g')return `<button class="rc" data-act="group"><span class="av" style="background:var(--sun)">E</span><span class="grow"><span class="nm">Elin, group gift</span><br><span class="ps">${Object.keys(GR.votes).length} of 4 friends answered</span></span>${days(x.d)}</button>`;
     const f=getF(x.id);return `<button class="rc" data-act="friend" data-arg="${x.id}">${av(f.n,f.c)}<span class="grow"><span class="nm">${f.n}, birthday</span><br><span class="ps">${f.persona}</span></span>${days(x.d)}</button>`;
   }).join('');
   const unlockedAll=S.bonus>=5;
   $('#p-home').innerHTML=`
-  <div class="row between"><div><h1 class="h1 sm">Hi Alex</h1><p class="sub">Three birthdays in the next six weeks.</p></div>${av('Alex','#FFC83D')}</div>
+  <div class="row between"><div><h1 class="h1 sm">Hi ${S.name}</h1><p class="sub">Three birthdays in the next six weeks.</p></div>${av(S.name,'#FFC83D')}</div>
   <div class="hero-cta">${art(seed('hero'),['#FF4F5E','#FFC83D','#2FD6A3','#62A8FF'],'#161A33')}<h2 class="h2">Need a gift idea?</h2><p>Pick a friend. Get three matches from local makers.</p><button class="btn" data-act="who">Find a gift ${ic('spark')}</button></div>
   <h3 class="sec">Coming up</h3>${rows}
   <h3 class="sec">Rewards</h3>
@@ -681,16 +712,16 @@ function renderMarket(){
 }
 function renderMe(){
   const top=S.likes[0]||'prints',d=TAGS[top];
-  const tk=(v,u,name,desc,on,prog)=>`<div class="tk ${on?'':'lock'}"><div class="v">${v}<small>${u}</small></div><div class="t"><b>${name} ${on?'':ic('lock').replace('class="ic "','class="ic" style="width:14px;height:14px;display:inline;vertical-align:-2px"')}</b><span class="sub" style="font-size:14px">${desc}</span>${prog||''}</div></div>`;
+  const tk=(v,u,name,desc,on,prog)=>`<div class="tk ${on?'':'lock'}"><div class="v">${v}${u?`<small>${u}</small>`:''}</div><div class="t"><b>${name} ${on?'':ic('lock').replace('class="ic "','class="ic" style="width:14px;height:14px;display:inline;vertical-align:-2px"')}</b><span class="sub" style="font-size:14px">${desc}</span>${prog||''}</div></div>`;
   $('#p-me').innerHTML=`
-  <h1 class="h1 sm">Me</h1>
+  <div class="row between"><div><h1 class="h1 sm">${S.name}</h1><p class="sub">Your profile</p></div>${av(S.name,'#FFC83D')}</div>
   <div class="pcard s" style="margin-top:14px">${tagArt(top)}<div class="pin"><p class="cap">Your gift persona</p><h2 class="h2">${S.persona||'Open Mind'}</h2></div></div>
   <div class="chips" style="margin-top:14px">${S.likes.map(tagPill).join('')}</div>
   <div class="setrow"><div class="grow"><b>Visible to friends</b><p class="sub" style="font-size:13px">${S.visible?'Friends can see your persona and loves.':'Hidden. Friends can no longer see your profile.'}</p></div><button class="swt ${S.visible?'on':''}" data-act="vis" role="switch" aria-checked="${S.visible}" aria-label="Visible to friends"></button></div>
   <h3 class="sec">Rewards</h3>
-  ${tk('10%','off','WELCOME10',S.used?'Used on your first order.':'First order with any local maker.',!S.used)}
-  ${tk('50 kr','off','THANKS5',S.bonus>=5?'Unlocked. Applies at checkout.':'Answer 5 bonus questions.',S.bonus>=5,S.bonus<5?`<div class="bar"><i style="width:${S.bonus*20}%"></i></div><span class="sub" style="font-size:13px">${S.bonus} of 5 answered</span>`:'')}
-  ${tk('15%','off','INVITE15',S.invited>=3?'Unlocked. Applies at checkout.':'Invite 3 friends to GiftWise.',S.invited>=3,S.invited<3?`<div class="bar"><i style="width:${S.invited/3*100}%"></i></div><span class="sub" style="font-size:13px">${S.invited} of 3 joined</span>`:'')}
+  ${tk('10%','','WELCOME10',S.used?'Used on your first order.':'First order with any local maker.',!S.used)}
+  ${tk('50 kr','','THANKS5',S.bonus>=5?'Unlocked. Applies at checkout.':'Answer 5 bonus questions.',S.bonus>=5,S.bonus<5?`<div class="bar"><i style="width:${S.bonus*20}%"></i></div><span class="sub" style="font-size:13px">${S.bonus} of 5 answered</span>`:'')}
+  ${tk('15%','','INVITE15',S.invited>=3?'Unlocked. Applies at checkout.':'Invite 3 friends to GiftWise.',S.invited>=3,S.invited<3?`<div class="bar"><i style="width:${S.invited/3*100}%"></i></div><span class="sub" style="font-size:13px">${S.invited} of 3 joined</span>`:'')}
   <div class="row" style="margin-top:16px;gap:10px"><button class="btn sun grow" style="padding:0 8px" data-act="bonus" ${S.bonus>=5?'disabled':''}>Bonus question</button><button class="btn ghost grow" style="padding:0 8px" data-act="invite">${ic('link')} Invite</button></div>
   ${S.extra.length?`<h3 class="sec">New things friends know</h3><div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${S.extra.map(e=>`<div class="kv"><span>${e[0]}</span><b>${e[1]}</b></div>`).join('')}</div>`:''}
   <div class="note">${ic('lock')}<span>Your answers are stored once, encrypted, and only shown to friends you accept.</span></div>`;
@@ -782,7 +813,7 @@ function drawItem(it){
   <h2 class="h2" style="margin-top:10px">${it.n}</h2><p class="sub" style="margin-top:2px">${it.mk}</p>
   <p style="margin-top:12px">${it.d}</p>
   <p class="fine" style="text-align:left;margin-top:10px">Maker keeps 82%. Pickup or bike courier in Stockholm.</p>
-  ${has?`<button class="chk" data-act="coupon" data-arg="${it.id}"><span class="cb ${coupon?'on':''}">${ic('check')}</span><span style="text-align:left">Apply WELCOME10, 10% off</span></button>`:'<div style="height:14px"></div>'}
+  ${has?`<button class="chk" data-act="coupon" data-arg="${it.id}"><span class="cb ${coupon?'on':''}">${ic('check')}</span><span style="text-align:left">Apply WELCOME10 (10%)</span></button>`:'<div style="height:14px"></div>'}
   <button class="btn block" data-act="buy" data-arg="${it.id}">Buy for ${sek(price)}</button>
   <p class="fine">Prototype with demo makers. No payment is taken.</p>`);
 }
@@ -853,7 +884,7 @@ function say(w,t){GR.msgs.push(w==='sys'?{sys:t}:{w,t});if(GR.tab==='chat')drawM
 
 /* ---------- actions ---------- */
 const A={};
-A.start=()=>{initDeck1();go('s-sw1')};
+A.start=()=>{go('s-name');setTimeout(()=>{const i=$('#nameIn');i&&i.focus({preventScroll:true})},450)};
 A.swipe1=a=>deck1&&deck1.swipe(+a);
 A.swipe2=a=>deck2&&deck2.swipe(+a);
 A.vis=(a,el)=>{S.visible=!S.visible;el.classList.toggle('on',S.visible);el.setAttribute('aria-checked',S.visible);if($('#p-me'))renderMe();toast(S.visible?'Friends can see your profile':'Your profile is hidden')};
@@ -879,7 +910,7 @@ A.addSheet=()=>{
 };
 A.addFriend=id=>{S.friends.push(id);closeSheet();renderFriends();renderHome();toast(`${SUG[id].n} added. You can see their preferences now.`)};
 A.invite=()=>{
-  try{navigator.clipboard.writeText('https://giftwise.app/i/ALEX-7Q4').catch(()=>{})}catch(_){}
+  try{navigator.clipboard.writeText(`https://giftwise.app/i/${(S.name.toUpperCase().replace(/[^A-Z0-9]/g,'')||'ME')}-7Q4`).catch(()=>{})}catch(_){}
   S.invited=Math.min(3,S.invited+1);renderMe();
   toast(S.invited>=3?'INVITE15 unlocked: 15% off':`Invite link copied. ${S.invited} of 3 joined (demo)`);
 };
@@ -932,6 +963,48 @@ A.gSendTo=ch=>{
   say('sys',`You asked Sam via ${ch}.`);
   setTimeout(()=>{GR.votes.Sam=['a','b','a'];say('sys','Sam answered the questions about Elin.');if(cur==='s-group')drawGroup();toast('Sam answered. Picks updated.')},2200);
 };
+
+const TOUR=[
+  {sc:'card',bg:'#FFC83D',t:'Your persona is your wish list',d:'Friends you accept see your loves and a short cheat sheet. Never your messages. Switch it off anytime under Me.'},
+  {sc:'map',bg:'#B9A4FF',t:'Three matches in seconds',d:'Tap a friend, set budget and occasion. GiftWise ranks gifts from Stockholm makers by their persona.'},
+  {sc:'bouquet',bg:'#FF9EC0',t:'Gift together, save together',d:'Split a group gift, ask a close friend three quick questions, and unlock 10% on your first order.'}
+];
+let tourI=0;
+function drawTour(){
+  const s=TOUR[tourI],last=tourI===TOUR.length-1;
+  $('#s-tour').innerHTML=`<div class="tour-top"><div class="prog">${TOUR.map((_,i)=>`<i class="${i<=tourI?'on':''}"></i>`).join('')}</div><button class="skip" data-act="enter">Skip</button></div>
+  <div class="body" style="display:flex;flex-direction:column"><div class="tour-art">${pic('tour'+tourI,s.sc,s.bg)}</div>
+  <p class="tour-n">Step ${tourI+1} of ${TOUR.length}</p><h2 class="h2">${s.t}</h2><p class="sub" style="margin-top:10px">${s.d}</p>
+  <div style="flex:1;min-height:20px"></div><button class="btn block" data-act="${last?'enter':'tourNext'}">${last?'Enter GiftWise':'Next'}</button></div>`;
+}
+A.nameGo=()=>{const v=$('#nameIn').value.trim().replace(/\s+/g,' ');if(!v)return;S.name=v[0].toUpperCase()+v.slice(1);initDeck1();go('s-sw1')};
+A.tour=()=>{tourI=0;drawTour();go('s-tour')};
+A.tourNext=()=>{tourI=Math.min(tourI+1,TOUR.length-1);drawTour()};
+document.addEventListener('input',e=>{if(e.target.id==='nameIn'){const v=e.target.value.trim();const a=$('#nameAv');a.textContent=v?v[0].toUpperCase():'?';a.classList.add('pop');setTimeout(()=>a.classList.remove('pop'),160);$('#nameGo').disabled=!v}});
+document.addEventListener('keydown',e=>{if(e.target.id==='nameIn'&&e.key==='Enter'){e.preventDefault();A.nameGo()}});
+
+/* swipe down to close bottom sheets */
+(function(){
+  const sh=document.querySelector('#sw .sheet');let y0=0,dy=0,on=false,moved=false,t0=0;
+  const free=t=>!(t.closest&&t.closest('input,textarea,select'));
+  function start(y,t){if(!$('#sw').classList.contains('on')||!free(t))return;y0=y;dy=0;moved=false;t0=Date.now();on=sh.scrollTop<=0||!!(t.closest&&t.closest('.grab'))}
+  function move(y,ev){if(!on)return;dy=y-y0;if(dy>6&&sh.scrollTop<=0){moved=true;sh.classList.add('drag');sh.style.transform=`translateY(${dy}px)`;if(ev&&ev.cancelable)ev.preventDefault()}else if(dy<0&&!moved){on=false}}
+  function end(){
+    if(!on)return;on=false;sh.classList.remove('drag');
+    if(!moved){sh.style.transform='';return}
+    const fast=dy/(Date.now()-t0)>0.5;sh.style.transform='';
+    if(dy>90||fast)closeSheet();
+    const stop=e=>e.stopPropagation();sh.addEventListener('click',stop,true);setTimeout(()=>sh.removeEventListener('click',stop,true),120);
+  }
+  let pid=null;
+  sh.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;pid=e.pointerId;start(e.clientY,e.target)});
+  sh.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const was=moved;move(e.clientY,e);if(moved&&!was)try{sh.setPointerCapture(pid)}catch(_){}});
+  sh.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')end()});
+  sh.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')end()});
+  sh.addEventListener('touchstart',e=>start(e.touches[0].clientY,e.target),{passive:true});
+  sh.addEventListener('touchmove',e=>move(e.touches[0].clientY,e),{passive:false});
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);
+})();
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;
