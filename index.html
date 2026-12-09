@@ -211,7 +211,7 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
 .why li{display:flex;gap:8px;align-items:flex-start}
 .why .ic{width:18px;height:18px;margin-top:2px;color:#0a8f6c}
 .sm-row{display:flex;gap:12px;align-items:center;width:100%;background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin-top:10px;padding-right:12px}
-.sm-row .art{width:78px;height:78px;border-right:2px solid var(--ink);flex:none}
+.sm-row .art{width:78px;height:auto;min-height:78px;align-self:stretch;border-right:2px solid var(--ink);flex:none}
 
 .pw{position:relative;display:block;overflow:hidden}
 .pw>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -318,9 +318,9 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
     <div class="wl-copy">
       <div class="brand" id="brand"></div>
       <h1 class="h1">Gifts that finally get it right.</h1>
-      <p class="sub">Swipe through what you love. Friends see it. Stockholm makers do the rest.</p>
+      <p class="sub">Describe who it is for. A close friend answers three questions. Stockholm makers do the rest.</p>
       <button class="btn block" data-act="start">Get started</button>
-      <p class="fine">60 seconds. Unlocks 10% off local makers.</p>
+      <p class="fine">Takes about a minute.</p>
     </div>
   </section>
 
@@ -329,60 +329,32 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
     <div class="nm-wrap">
       <div class="nm-av" id="nameAv" aria-hidden="true">?</div>
       <h1 class="h1">Hi! What should we call you?</h1>
-      <p class="sub">Your first name is enough. It makes your profile and invite links yours.</p>
+      <p class="sub">Your first name is enough. It personalises your reminders and the links you send.</p>
       <input id="nameIn" class="nm-in" type="text" maxlength="16" autocomplete="given-name" autocapitalize="words" placeholder="Your first name" aria-label="Your first name">
       <button class="btn block" id="nameGo" data-act="nameGo" disabled>Continue</button>
       <p class="fine">Demo only. Your name stays in this browser tab.</p>
     </div>
   </section>
-
-  <!-- Onboarding 1 -->
-  <section class="scr" id="s-sw1" aria-label="Gift types">
-    <div class="obhead"><div class="prog"><i class="on"></i><i></i><i></i></div><span class="count" id="c1">1 / 8</span></div>
-    <div class="obtitle"><h2 class="h2">What would you love to get?</h2><p class="sub">Swipe right to love it, left to pass.</p></div>
-    <div class="deck" id="deck1"></div>
-    <div class="acts">
-      <button class="rbtn no" data-act="swipe1" data-arg="-1" aria-label="Pass"><svg class="ic"><use href="#i-x"/></svg></button>
-      <button class="rbtn yes" data-act="swipe1" data-arg="1" aria-label="Love it"><svg class="ic f"><use href="#i-heart"/></svg></button>
-    </div>
-  </section>
-
-  <!-- Onboarding 2 -->
-  <section class="scr" id="s-sw2" aria-label="Personality">
-    <div class="obhead"><div class="prog"><i class="on"></i><i class="on"></i><i></i></div><span class="count" id="c2">1 / 6</span></div>
-    <div class="obtitle"><h2 class="h2">Now, a bit about you</h2><p class="sub">Swipe toward the one that fits better.</p></div>
-    <div class="deck" id="deck2"></div>
-    <div class="acts" style="gap:14px">
-      <button class="pill" id="pa" data-act="swipe2" data-arg="-1"></button>
-      <button class="pill" id="pb" data-act="swipe2" data-arg="1"></button>
-    </div>
-  </section>
-
-  <!-- Persona reveal -->
-  <section class="scr" id="s-persona" aria-label="Your gift persona"></section>
-
-  <!-- Tour -->
-  <section class="scr" id="s-tour" aria-label="Quick tour"></section>
+  
 
   <!-- Main -->
   <section class="scr" id="s-main" aria-label="GiftWise">
     <div class="panes">
       <div class="pane on" id="p-home"></div>
-      <div class="pane" id="p-friends"></div>
+      <div class="pane" id="p-people"></div>
       <div class="pane" id="p-market"></div>
-      <div class="pane" id="p-me"></div>
+      
     </div>
     <nav class="tabbar" aria-label="Main">
       <button class="tab on" data-act="tab" data-arg="home"><svg class="ic"><use href="#i-home"/></svg>Home</button>
-      <button class="tab" data-act="tab" data-arg="friends"><svg class="ic"><use href="#i-users"/></svg>Friends</button>
+      <button class="tab" data-act="tab" data-arg="people"><svg class="ic"><use href="#i-users"/></svg>People</button>
       <button class="tab" data-act="tab" data-arg="market"><svg class="ic"><use href="#i-bag"/></svg>Market</button>
-      <button class="tab" data-act="tab" data-arg="me"><svg class="ic"><use href="#i-user"/></svg>Me</button>
     </nav>
   </section>
 
-  <section class="scr" id="s-friend" aria-label="Friend profile"></section>
-  <section class="scr" id="s-gen" aria-label="Gift idea generator"></section>
-  <section class="scr" id="s-group" aria-label="Group gift"></section>
+  <section class="scr" id="s-friend" aria-label="Person"></section>
+  <section class="scr" id="s-gen" aria-label="Gift flow"></section>
+  
 
   <div class="sw" id="sw">
     <div class="bd" data-act="closeSheet"></div>
@@ -544,127 +516,49 @@ const SUG={
 [...Object.values(FR),...Object.values(SUG)].forEach(f=>f.persona=makePersona(f.likes,f.tr));
 const GUEST={};const getF=id=>FR[id]||SUG[id]||GUEST[id];
 
-const S={name:'Alex',guests:[],likes:[],dis:[],traits:{},persona:'',visible:true,welcome:true,bonus:0,invited:0,friends:['maja','oskar','mama'],extra:[],used:false};
-const BONUS=[
-  {q:'Surprise gift or wishlist?',a:'Surprise me',b:'Wishlist'},
-  {q:'Cut flowers or living plant?',a:'Cut flowers',b:'Living plant'},
-  {q:'Wrapping style?',a:'Fancy',b:'Simple'},
-  {q:'Gift timing?',a:'Right on the day',b:'A bit early'},
-  {q:'Between friends, gifts cost…',a:'Under 300 kr',b:'300 kr or more'}
-];
+const S={name:'Alex',people:[]};
+const FRIENDS=[['Sam','#B9A4FF'],['Oskar','#62A8FF'],['Maja','#2FD6A3'],['Elin','#FFC83D'],['Viktor','#FF9EC0']];
+const fcol=n=>(FRIENDS.find(f=>f[0]===n)||[0,'#FFC83D'])[1];
 const LQ=[
-  {get q(){return GR.n+' is more…'},a:{t:'Adventurous',tags:['experiences']},b:{t:'A homebody',tags:['books']}},
-  {get q(){return GR.n+"'s taste is…"},a:{t:'Handmade, rustic',tags:['ceramics']},b:{t:'Soft and cozy',tags:['cozy']}},
-  {get q(){return GR.n+' lights up for…'},a:{t:'Treats & sweets',tags:['treats']},b:{t:'Plants & flowers',tags:['plants']}}
+  {q:n=>n+' is more…',a:{t:'Adventurous',tags:['experiences']},b:{t:'A homebody',tags:['books']}},
+  {q:n=>n+"'s taste is…",a:{t:'Handmade, rustic',tags:['ceramics']},b:{t:'Soft and cozy',tags:['cozy']}},
+  {q:n=>n+' lights up for…',a:{t:'Treats & sweets',tags:['treats']},b:{t:'Plants & flowers',tags:['plants']}}
 ];
-const GR0={id:'g0',n:'Elin',t:'Elin turns 28',app:false,days:6,mem:[{n:'You',c:'#FFC83D'},{n:'Maja',c:'#2FD6A3'},{n:'Oskar',c:'#62A8FF'},{n:'Sam',c:'#B9A4FF'}],tab:'ideas',votes:{Maja:['a','a','a'],Oskar:['a','a','b']},chosen:null,paid:{},
-  msgs:[
-    {w:'Oskar',t:'Elin turns 28 on Monday. Around 200 kr each?'},
-    {w:'Maja',t:'Fine by me. She keeps talking about trying pottery.'},
-    {sys:'GiftWise collated 2 of 4 answers about Elin.'},
-    {w:'Maja',get t(){return S.name+', answer the Elin questions so the picks get sharper.'}}
-  ]};
-let GR=GR0;const GROUPS=[GR0];const lastN=()=>GR.mem[GR.mem.length-1].n;
-
-/* ---------- matching ---------- */
-const TONE={Heartfelt:'sent',Funny:'fun',Practical:'useful'};
-function score(it,w,dis,brief,jit=0){
-  let s=0;
-  it.t.forEach(t=>{s+=(w[t]||0)*3;if(dis.includes(t))s-=5});
-  if(brief){
-    if(it.p>brief.budget*1.15)s-=4;else if(it.p>=brief.budget*.5)s+=1.5;
-    if(it.v===brief.tone)s+=1.5;
-  }
-  if(!it.t.length)s-=1;
-  return s+jit;
-}
-const pctF=s=>clamp(Math.round(60+s*5),50,98);
-const pctG=s=>clamp(Math.round(55+s*3.2),50,98);
-function collate(){const w={};Object.values(GR.votes).forEach(v=>v.forEach((o,i)=>LQ[i][o].tags.forEach(t=>w[t]=(w[t]||0)+1)));return w}
+S.people=[
+  {id:'maja',n:'Maja',c:'#2FD6A3',rel:'Friend',days:5,likes:['plants','ceramics','books'],dis:['cozy'],told:{by:'Sam',ans:['b','a','b'],when:'3 weeks ago'},
+   facts:[['Coffee order','Oat flat white'],['Favorite color','Forest green'],['Wishlist note','Eyeing a pour-over set']],gifts:[{id:'bouq',occ:'Christmas',yr:2025}]},
+  {id:'oskar',n:'Oskar',c:'#62A8FF',rel:'Friend',days:23,likes:['experiences','coffee','cozy'],dis:['treats'],told:{by:'Maja',ans:['a','b','b'],when:'2 months ago'},
+   facts:[['Coffee order','Double espresso'],['Favorite color','Orange'],['Wishlist note','Wants to try a sauna and ice dip']],gifts:[]},
+  {id:'mama',n:'Mama',c:'#FF9EC0',rel:'Family',days:41,likes:['prints','plants','treats'],dis:['cozy'],told:null,
+   facts:[['Favorite flower','Hyacinths'],['Tea order','Cardamom tea'],['Wishlist note','Needs a new photo album']],gifts:[{id:'sthlm',occ:'Birthday',yr:2025}]}
+];
+const P=id=>S.people.find(p=>p.id===id);
+const REL=['Friend','Partner','Family','Colleague'];
+const OCC=['Birthday','Christmas','Anniversary','Thank you','Housewarming'];
 
 /* ---------- helpers ---------- */
 const av=(n,c,cls='')=>`<span class="av ${cls}" style="background:${c}" aria-hidden="true">${(n==='You'?S.name:n)[0]}</span>`;
 const tagPill=t=>{const d=TAGS[t];return `<span class="tg ${t==='cozy'?'dk':''}" style="background:${d.bg}">${d.t}</span>`};
 let tt;
-function toast(m){const el=$('#toast');clearTimeout(tt);el.textContent=m;el.classList.add('on');tt=setTimeout(()=>el.classList.remove('on'),2600)}
-function go(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;$('#toast').style.bottom=id==='s-main'?'96px':'28px'}
+function toast(m){const el=$('#toast');clearTimeout(tt);el.textContent=m;el.classList.add('on');tt=setTimeout(()=>el.classList.remove('on'),2800)}
 let cur='s-welcome';
+function go(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;$('#toast').style.bottom=id==='s-main'?'96px':'28px'}
 function openSheet(html){$('#sheetbody').innerHTML=html;$('#sw').classList.add('on')}
 function closeSheet(){$('#sw').classList.remove('on')}
 const days=d=>`<span class="days ${d<=7?'hot':''}">in ${d} days</span>`;
+const slug=n=>n.toLowerCase().replace(/[^a-z]/g,'')||'friend';
+const friendTags=p=>p.told?p.told.ans.flatMap((o,i)=>LQ[i][o].tags):[];
+const dayDiff=d=>{if(!d)return 0;const n=Math.ceil((new Date(d+'T00:00:00')-new Date())/864e5);return n>0?n:0};
 
-/* ---------- swipe deck ---------- */
-function Deck(root,cards,render,onPick,onEnd){
-  root.innerHTML='';
-  let i=0;const q=[];
-  const mk=k=>{const el=document.createElement('div');el.className='card';el.innerHTML=render(cards[k]);el._k=k;return el};
-  const st=(el,v)=>{const l=el.querySelector('.st-l'),r=el.querySelector('.st-r');if(l)l.style.opacity=clamp(-v,0,1);if(r)r.style.opacity=clamp(v,0,1)};
-  const lay=()=>q.forEach((el,n)=>{el.style.zIndex=10-n;el.style.transform=`translateY(${n*12}px) scale(${1-n*.045})`;el.style.pointerEvents=n?'none':'auto'});
-  function bind(el){
-    let sx=0,sy=0,dx=0,on=false;
-    el.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;dx=0;try{el.setPointerCapture(e.pointerId)}catch(_){}el.style.transition='none'});
-    el.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;const dy=(e.clientY-sy)*.25;el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/16}deg)`;st(el,dx/90)});
-    const up=()=>{if(!on)return;on=false;el.style.transition='';if(Math.abs(dx)>80)fly(dx>0?1:-1);else{lay();st(el,0)}};
-    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  }
-  function fly(dir){
-    if(!q.length)return;
-    const el=q.shift(),k=el._k;
-    st(el,dir*1.2);
-    el.style.transition='transform .4s cubic-bezier(.3,.7,.4,1),opacity .4s';
-    el.style.transform=`translate(${dir*460}px,-30px) rotate(${dir*24}deg)`;el.style.opacity='0';el.style.pointerEvents='none';
-    i++;
-    if(i+2<cards.length){const n=mk(i+2);root.insertBefore(n,root.firstChild);q.push(n)}
-    if(q[0])bind(q[0]);
-    lay();
-    setTimeout(()=>el.remove(),400);
-    onPick(cards[k],dir,i);
-    if(i>=cards.length)setTimeout(onEnd,450);
-  }
-  for(let k=Math.min(2,cards.length-1);k>=0;k--){const el=mk(k);root.appendChild(el);q.unshift(el)}
-  bind(q[0]);lay();
-  return{swipe:fly};
+/* ---------- matching ---------- */
+function score(it,w,dis,brief,jit=0){
+  let s=0;
+  it.t.forEach(t=>{s+=(w[t]||0)*3;if(dis.includes(t))s-=5});
+  if(brief){if(it.p>brief.budget*1.15)s-=4;else if(it.p>=brief.budget*.5)s+=1.5}
+  if(!it.t.length)s-=1;
+  return s+jit;
 }
-let deck1=null,deck2=null;
-const gcard=t=>{const d=TAGS[t];return `<div class="artbox">${tagArt(t)}<span class="stamp st-l">NOPE</span><span class="stamp st-r">LOVE</span></div><div class="meta"><h3>${d.t}</h3><p>${d.s}</p></div>`};
-const pcard=p=>`<div class="pair" style="background:${p.bg}"><p class="q">${p.q}</p><div class="opt oa"><span class="arr">←</span><span>${p.a[1]}</span></div><div class="or">or</div><div class="opt ob"><span>${p.b[1]}</span><span class="arr">→</span></div><span class="stamp st-l">${p.a[1]}</span><span class="stamp st-r">${p.b[1]}</span></div>`;
-
-function initDeck1(){
-  S.likes=[];S.dis=[];S.traits={};
-  const n=TAG_ORDER.length;$('#c1').textContent=`1 / ${n}`;
-  deck1=Deck($('#deck1'),TAG_ORDER,gcard,(t,d,i)=>{(d>0?S.likes:S.dis).push(t);$('#c1').textContent=`${Math.min(i+1,n)} / ${n}`},()=>{initDeck2();go('s-sw2')});
-}
-function btn2(i){const p=PAIRS[i];if(!p)return;$('#pa').textContent='← '+p.a[1];$('#pb').textContent=p.b[1]+' →'}
-function initDeck2(){
-  const n=PAIRS.length;$('#c2').textContent=`1 / ${n}`;btn2(0);
-  deck2=Deck($('#deck2'),PAIRS,pcard,(p,d,i)=>{S.traits[p.k]=d<0?p.a[0]:p.b[0];$('#c2').textContent=`${Math.min(i+1,n)} / ${n}`;btn2(i)},()=>{showPersona();go('s-persona')});
-}
-
-/* ---------- welcome + persona ---------- */
-function drawWelcome(){
-  $('#brand').innerHTML=logo()+'<span>GiftWise</span>';
-  const mk=(t,tf,cls,extra='')=>{const d=TAGS[t];return `<div class="mini fl ${cls}" style="transform:${tf}">${tagArt(t)}<b>${d.t}</b>${extra}</div>`};
-  $('#fan').innerHTML=mk('ceramics','translate(-84px,16px) rotate(-14deg)','d2')+mk('coffee','translate(86px,26px) rotate(15deg)','d3','<span class="stamp st-l" style="left:8px">NOPE</span>')+mk('plants','translate(0,-10px) rotate(3deg)','','<span class="stamp st-r">LOVE</span>');
-  $('#fan .mini:last-child').style.zIndex=3;
-}
-function showPersona(){
-  S.persona=makePersona(S.likes,S.traits);
-  const top=S.likes[0]||'prints',d=TAGS[top],t=S.traits;
-  const loves=S.likes.length?S.likes.map(tagPill).join(''):'<span class="sub">Nothing yet. Answer more questions later.</span>';
-  const skips=S.dis.length?S.dis.map(x=>`<span class="tg x">${TAGS[x].t}</span>`).join(''):'';
-  const lines=['value','plan','social','taste'].filter(k=>t[k]).map(k=>`<div class="kv"><span>${{value:'Gift value',plan:'Planning',social:'People',taste:'Snacks'}[k]}</span><b>${TT[t[k]]}</b></div>`).join('');
-  $('#s-persona').innerHTML=`<div class="body"><div class="obhead" style="padding:18px 0 0"><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-  <p class="sub" style="margin:20px 0 12px">${S.name}, your gift persona is ready</p>
-  <div class="pcard pop">${tagArt(top)}<div class="pin"><p class="cap">Friends will see</p><h2 class="h2">${S.persona}</h2><p class="sub">${TT[t.value]||'Open to anything'}. ${TT[t.social]||''}.</p></div></div>
-  <h3 class="sec" style="margin-top:24px">Loves</h3><div class="chips">${loves}</div>
-  ${skips?`<h3 class="sec" style="margin-top:20px">Not so much</h3><div class="chips">${skips}</div>`:''}
-  <h3 class="sec" style="margin-top:24px">Cheat sheet for your gifters</h3><div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${lines}</div>
-  <div class="setrow"><div class="grow"><b>Visible to friends</b><p class="sub" style="font-size:13px">Only people you accept can see this.</p></div><button class="swt on" id="vis0" data-act="vis" role="switch" aria-checked="true" aria-label="Visible to friends"></button></div>
-  <h3 class="sec">Reward unlocked</h3>
-  <div class="tk"><div class="v">10%</div><div class="t"><b>WELCOME10</b><span class="sub" style="font-size:14px">Your first order with any local maker.</span></div></div>
-  <p class="fine" style="text-align:left;margin-top:14px">Answer 5 bonus questions for 50 kr off. Invite 3 friends for 15% off.</p>
-  <button class="btn block" style="margin-top:18px" data-act="tour">Continue</button></div>`;
-}
+const pctF=s=>clamp(Math.round(52+s*2.6),50,98);
 
 /* ---------- main tabs ---------- */
 function tab(n){
@@ -673,36 +567,25 @@ function tab(n){
   $('#p-'+n).scrollTop=0;
 }
 function itemCard(it){return `<button class="it" data-act="item" data-arg="${it.id}">${itemArt(it)}<div class="tx"><b>${it.n}</b><span>${it.mk}</span><span class="pr">${sek(it.p)}</span></div></button>`}
+const upcoming=()=>S.people.filter(p=>p.days).sort((a,b)=>a.days-b.days);
 function renderHome(){
-  const list=[
-    {k:'f',id:'maja',d:5},{k:'f',id:'oskar',d:23},{k:'f',id:'mama',d:41},
-    ...GROUPS.filter(g=>g.days).map(g=>({k:'g',g,d:g.days})),
-    ...S.guests.filter(g=>g.days).map(g=>({k:'p',id:g.id,d:g.days}))
-  ].filter(x=>x.k!=='f'||S.friends.includes(x.id)).sort((a,b)=>a.d-b.d);
-  const rows=list.map(x=>{
-    if(x.k==='g')return `<button class="rc" data-act="group" data-arg="${x.g.id}"><span class="av" style="background:var(--sun)">${x.g.n[0]}</span><span class="grow"><span class="nm">${x.g.n}, group gift</span><br><span class="ps">${x.g.app?'From '+x.g.n+"'s profile":Object.keys(x.g.votes).length+' of '+x.g.mem.length+' friends answered'}</span></span>${days(x.d)}</button>`;
-    if(x.k==='p'){const f=getF(x.id);return `<button class="rc" data-act="gen" data-arg="${x.id}">${av(f.n,f.c)}<span class="grow"><span class="nm">${f.n}, birthday</span><br><span class="ps">Not on GiftWise</span></span>${days(x.d)}</button>`}
-    const f=getF(x.id);return `<button class="rc" data-act="friend" data-arg="${x.id}">${av(f.n,f.c)}<span class="grow"><span class="nm">${f.n}, birthday</span><br><span class="ps">${f.persona}</span></span>${days(x.d)}</button>`;
-  }).join('');
-  const unlockedAll=S.bonus>=5;
+  const gifted=p=>p.gifts[0]&&p.gifts[0].yr===2026;
+  const list=upcoming(),soon=list.find(p=>p.days<=7&&!gifted(p));
+  const rows=list.map(p=>`<button class="rc" data-act="person" data-arg="${p.id}">${av(p.n,p.c)}<span class="grow"><span class="nm">${p.n}, ${p.occ||'birthday'}</span><br><span class="ps">${gifted(p)?'Gift ordered':p.told?'Friend answered':'No friend answers yet'}</span></span>${days(p.days)}</button>`).join('');
   $('#p-home').innerHTML=`
-  <div class="row between"><div><h1 class="h1 sm">Hi ${S.name}</h1><p class="sub">${list.length} birthdays in the next weeks.</p></div>${av(S.name,'#FFC83D')}</div>
-  <div class="hero-cta">${art(seed('hero'),['#FF4F5E','#FFC83D','#2FD6A3','#62A8FF'],'#161A33')}<h2 class="h2">Need a gift idea?</h2><p>Pick a friend. Get three matches from local makers.</p><button class="btn" data-act="who">Find a gift ${ic('spark')}</button></div>
-  <h3 class="sec">Coming up</h3>${rows}
-  <h3 class="sec">Rewards</h3>
-  <button class="rc" style="display:block" data-act="tab" data-arg="me"><div class="row between"><b>${unlockedAll?'50 kr off unlocked':'Answer 5 questions, get 50 kr off'}</b><span class="sub">${S.bonus}/5</span></div><div class="bar"><i style="width:${S.bonus*20}%"></i></div></button>
+  <div class="row between"><div><h1 class="h1 sm">Hi ${S.name}</h1><p class="sub">${list.length} birthday${list.length===1?'':'s'} in the next weeks.</p></div>${av(S.name,'#FFC83D')}</div>
+  ${soon?`<button class="grp" data-act="gen" data-arg="${soon.id}" style="margin-top:16px;text-align:left"><div class="row"><span class="grow"><b class="h3">${soon.n}'s birthday is in ${soon.days} days.</b><p style="font-size:14px">Reminder from GiftWise. Find a gift now.</p></span>${ic('chev')}</div></button>`:''}
+  <div class="hero-cta">${art(seed('hero'),['#FF4F5E','#FFC83D','#2FD6A3','#62A8FF'],'#161A33')}<h2 class="h2">Need a gift idea?</h2><p>Describe who it is for. A close friend adds what you do not know.</p><button class="btn" data-act="who">Find a gift ${ic('spark')}</button></div>
+  <h3 class="sec">Coming up</h3>${rows||'<p class="sub">No dates saved yet. Add a birthday when you describe someone.</p>'}
   <h3 class="sec">Popular near you</h3>
   <div class="grid">${['lussa','sauna'].map(id=>itemCard(itemById(id))).join('')}</div>`;
 }
-function renderFriends(){
-  const rows=S.friends.map(id=>{const f=getF(id);return `<div class="rc" style="padding:0"><button class="row grow" style="padding:12px 0 12px 14px;min-width:0" data-act="friend" data-arg="${id}">${av(f.n,f.c)}<span class="grow"><span class="nm">${f.n}</span><br><span class="ps">${f.persona}</span><span class="chips" style="margin-top:6px">${f.likes.slice(0,2).map(tagPill).join('')}</span></span></button><button class="iconbtn" style="margin-right:12px" data-act="gen" data-arg="${id}" aria-label="Gift idea for ${f.n}">${ic('gift')}</button></div>`}).join('');
-  $('#p-friends').innerHTML=`
-  <div class="row between"><h1 class="h1 sm">Friends</h1><button class="iconbtn" data-act="addSheet" aria-label="Add friend">${ic('plus')}</button></div>
-  <p class="sub" style="margin:4px 0 18px">Their preferences, saved once. Always at hand.</p>${rows}
-  <h3 class="sec">Group gifts</h3>
-  ${GROUPS.map(g=>`<button class="grp" data-act="group" data-arg="${g.id}" style="margin-bottom:12px"><div class="row"><span class="stack">${g.mem.map(m=>av(m.n,m.c,'s')).join('')}</span><span class="grow"></span>${g.days?days(g.days):''}</div><div class="row"><div class="grow"><b class="h3">${g.t}</b><p style="font-size:14px">${g.app?'Picks from '+g.n+"'s profile":Object.keys(g.votes).length+' of '+g.mem.length+' answered'}${g.chosen?'. Gift picked.':''}</p></div>${ic('chev')}</div></button>`).join('')}
-  <button class="btn ghost block" data-act="newGroup">${ic('plus')} New group gift</button>
-  <div class="note">${ic('lock')}<span>Preferences are shared only between accepted friends. You decide what stays visible.</span></div>`;
+function renderPeople(){
+  const rows=S.people.map(p=>`<div class="rc" style="padding:0"><button class="row grow" style="padding:12px 0 12px 14px;min-width:0" data-act="person" data-arg="${p.id}">${av(p.n,p.c)}<span class="grow"><span class="nm">${p.n}</span><br><span class="ps">${p.rel}${p.days?', birthday in '+p.days+' days':''}</span><span class="chips" style="margin-top:6px">${p.likes.slice(0,2).map(tagPill).join('')}</span></span></button><button class="iconbtn" style="margin-right:12px" data-act="gen" data-arg="${p.id}" aria-label="Gift idea for ${p.n}">${ic('gift')}</button></div>`).join('');
+  $('#p-people').innerHTML=`
+  <div class="row between"><h1 class="h1 sm">People</h1><button class="iconbtn" data-act="gen" data-arg="" aria-label="Add person">${ic('plus')}</button></div>
+  <p class="sub" style="margin:4px 0 18px">Saved once. Gift history and reminders, always at hand.</p>${rows}
+  <div class="note">${ic('lock')}<span>Only you see what you save. Friends who answer see just the three questions.</span></div>`;
 }
 let cat='all';
 function renderMarket(){
@@ -714,278 +597,241 @@ function renderMarket(){
   ${cat==='all'?`<button class="feat" data-act="cat" data-arg="ceramics" style="margin-top:14px">${pic('feat','wheel')}<div class="pin"><span class="badge">${ic('star','f').replace('class="ic f"','class="ic f" style="width:12px;height:12px"')} Maker of the week</span><b>Keramik Söder, Södermalm</b><span class="sub" style="font-size:13px">Recommended by 63 friends</span></div></button>`:''}
   <div class="grid" style="margin-top:16px">${list.map(itemCard).join('')}</div>`;
 }
-function renderMe(){
-  const top=S.likes[0]||'prints',d=TAGS[top];
-  const tk=(v,u,name,desc,on,prog)=>`<div class="tk ${on?'':'lock'}"><div class="v">${v}${u?`<small>${u}</small>`:''}</div><div class="t"><b>${name} ${on?'':ic('lock').replace('class="ic "','class="ic" style="width:14px;height:14px;display:inline;vertical-align:-2px"')}</b><span class="sub" style="font-size:14px">${desc}</span>${prog||''}</div></div>`;
-  $('#p-me').innerHTML=`
-  <div class="row between"><div><h1 class="h1 sm">${S.name}</h1><p class="sub">Your profile</p></div>${av(S.name,'#FFC83D')}</div>
-  <div class="pcard s" style="margin-top:14px">${tagArt(top)}<div class="pin"><p class="cap">Your gift persona</p><h2 class="h2">${S.persona||'Open Mind'}</h2></div></div>
-  <div class="chips" style="margin-top:14px">${S.likes.map(tagPill).join('')}</div>
-  <div class="setrow"><div class="grow"><b>Visible to friends</b><p class="sub" style="font-size:13px">${S.visible?'Friends can see your persona and loves.':'Hidden. Friends can no longer see your profile.'}</p></div><button class="swt ${S.visible?'on':''}" data-act="vis" role="switch" aria-checked="${S.visible}" aria-label="Visible to friends"></button></div>
-  <h3 class="sec">Rewards</h3>
-  ${tk('10%','','WELCOME10',S.used?'Used on your first order.':'First order with any local maker.',!S.used)}
-  ${tk('50 kr','','THANKS5',S.bonus>=5?'Unlocked. Applies at checkout.':'Answer 5 bonus questions.',S.bonus>=5,S.bonus<5?`<div class="bar"><i style="width:${S.bonus*20}%"></i></div><span class="sub" style="font-size:13px">${S.bonus} of 5 answered</span>`:'')}
-  ${tk('15%','','INVITE15',S.invited>=3?'Unlocked. Applies at checkout.':'Invite 3 friends to GiftWise.',S.invited>=3,S.invited<3?`<div class="bar"><i style="width:${S.invited/3*100}%"></i></div><span class="sub" style="font-size:13px">${S.invited} of 3 joined</span>`:'')}
-  <div class="row" style="margin-top:16px;gap:10px"><button class="btn sun grow" style="padding:0 8px" data-act="bonus" ${S.bonus>=5?'disabled':''}>Bonus question</button><button class="btn ghost grow" style="padding:0 8px" data-act="invite">${ic('link')} Invite</button></div>
-  ${S.extra.length?`<h3 class="sec">New things friends know</h3><div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${S.extra.map(e=>`<div class="kv"><span>${e[0]}</span><b>${e[1]}</b></div>`).join('')}</div>`:''}
-  <div class="note">${ic('lock')}<span>Your answers are stored once, encrypted, and only shown to friends you accept.</span></div>`;
-}
-function renderAll(){renderHome();renderFriends();renderMarket();renderMe()}
+function renderAll(){renderHome();renderPeople();renderMarket()}
 
-/* ---------- friend profile ---------- */
-function openFriend(id){
-  const f=getF(id),top=f.likes[0],d=TAGS[top];
+/* ---------- person (remember) ---------- */
+function openPerson(id){
+  const p=P(id),top=p.likes[0];
+  const hist=p.gifts.map(g=>{const it=itemById(g.id);return `<div class="sm-row" style="margin-top:0;border-radius:0;border-width:0 0 2px;box-shadow:none">${itemArt(it)}<span class="grow" style="padding:8px 0"><b>${it.n}</b><br><span class="sub" style="font-size:13px">${it.mk}</span><br><span class="sub" style="font-size:12px">${g.occ} ${g.yr}</span></span></div>`}).join('');
   $('#s-friend').innerHTML=`
-  <div class="topbar"><button class="iconbtn" data-act="backMain" aria-label="Back">${ic('back')}</button><span>${f.n}</span><span style="width:44px"></span></div>
+  <div class="topbar"><button class="iconbtn" data-act="backMain" aria-label="Back">${ic('back')}</button><span>${p.n}</span><span style="width:44px"></span></div>
   <div class="body">
-    <div class="pcard">${tagArt(top)}<div class="pin"><p class="cap">Gift persona</p><h2 class="h2">${f.persona}</h2><p class="sub">${TT[f.tr.value]}. ${TT[f.tr.social]}.</p></div></div>
-    <h3 class="sec" style="margin-top:22px">Loves</h3><div class="chips">${f.likes.map(tagPill).join('')}</div>
-    <h3 class="sec" style="margin-top:20px">Not so much</h3><div class="chips">${f.dis.map(x=>`<span class="tg x">${TAGS[x].t}</span>`).join('')}</div>
-    <h3 class="sec">Good to know</h3>
-    <div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${f.facts.map(k=>`<div class="kv"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}<div class="kv"><span>Style</span><b>${TT[f.tr.style]}</b></div></div>
-    <div class="note">${ic('lock')}<span>${f.n} shares this with friends. Updated ${f.upd}.</span></div>
+    <div class="pcard">${tagArt(top)}<div class="pin"><p class="cap">${p.rel}</p><h2 class="h2">${p.n}</h2><p class="sub">${p.days?'Birthday in '+p.days+' days':'No date saved'}</p></div></div>
+    <h3 class="sec" style="margin-top:22px">Loves</h3><div class="chips">${p.likes.map(tagPill).join('')}</div>
+    ${p.dis.length?`<h3 class="sec" style="margin-top:20px">Not so much</h3><div class="chips">${p.dis.map(x=>`<span class="tg x">${TAGS[x].t}</span>`).join('')}</div>`:''}
+    <h3 class="sec">From a close friend</h3>
+    ${p.told?`<div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${LQ.map((q,i)=>`<div class="kv"><span>${q.q(p.n)}</span><b>${q[p.told.ans[i]].t}</b></div>`).join('')}</div><p class="fine" style="text-align:left">Answered by ${p.told.by}, ${p.told.when}.</p>`
+      :`<div class="grp" style="cursor:default"><b class="h3">No answers yet</b><p style="font-size:14px">Ask someone close to ${p.n}. Three taps, no sign-up.</p><div class="row"><button class="btn block dark" data-act="gen" data-arg="${p.id}">Ask a close friend</button></div></div>`}
+    ${p.facts.length?`<h3 class="sec">Good to know</h3><div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${p.facts.map(k=>`<div class="kv"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>`:''}
+    <h3 class="sec">Gift history</h3>
+    ${hist?`<div style="background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden">${hist}</div><p class="fine" style="text-align:left">We never suggest these again.</p>`:'<p class="sub">Nothing yet. Your first gift will be saved here.</p>'}
+    <h3 class="sec">Reminders</h3>
+    <div class="setrow" style="margin-top:0"><div class="grow"><b>Remind me 7 days before</b><p class="sub" style="font-size:13px">${p.days?'Next: '+p.n+"'s birthday, in "+p.days+' days.':'Add a birthday to get a reminder.'}</p></div><button class="swt ${p.rem===false?'':'on'}" data-act="rem" data-arg="${p.id}" role="switch" aria-checked="${p.rem!==false}" aria-label="Reminder"></button></div>
+    <div class="note">${ic('lock')}<span>Only you see this page.</span></div>
   </div>
-  <div class="stick"><button class="btn block" data-act="gen" data-arg="${id}">${ic('spark')} Generate gift idea</button></div>`;
+  <div class="stick"><button class="btn block" data-act="gen" data-arg="${p.id}">${ic('spark')} Find a gift for ${p.n}</button></div>`;
   go('s-friend');
 }
 
-/* ---------- gift generator ---------- */
-let G={fid:'maja',occ:'Birthday',tone:'Heartfelt',budget:500,seed:0};
+/* ---------- gift flow: describe, ask, match ---------- */
+let D={pid:null,name:'',rel:'Friend',likes:[],occ:'Birthday',budget:500,date:'',seed:0};
+let FQ={by:'Sam',tok:0};
+function shell(back,title,html){
+  $('#s-gen').innerHTML=`<div class="topbar"><button class="iconbtn" data-act="${back}" aria-label="Back">${ic('back')}</button><span>${title}</span><span style="width:44px"></span></div><div class="body" id="genbody">${html}</div>`;
+}
+const stepCap=(n,t)=>`<p class="cap" style="margin-bottom:6px">Step ${n} of 3 · ${t}</p>`;
 function openGen(id){
-  G={fid:id,occ:'Birthday',tone:'Heartfelt',budget:500,seed:0};
-  const f=getF(id);
-  $('#s-gen').innerHTML=`
-  <div class="topbar"><button class="iconbtn" data-act="genBack" aria-label="Back">${ic('back')}</button><span>Gift for ${f.n}</span><span style="width:44px"></span></div>
-  <div class="body" id="genbody"></div>`;
-  drawGenForm();go('s-gen');
+  const p=id&&P(id);
+  D=p?{pid:p.id,name:p.n,rel:p.rel,likes:p.likes.slice(0,3),occ:'Birthday',budget:500,date:'',seed:0}:{pid:null,name:'',rel:'Friend',likes:[],occ:'Birthday',budget:500,date:'',seed:0};
+  drawDescribe();go('s-gen');
 }
-function chipGroup(key,opts){return `<div class="chips">${opts.map(o=>`<button class="chip ${G[key]===o?'on':''}" data-act="gset" data-arg="${key}:${o}">${o}</button>`).join('')}</div>`}
-function drawGenForm(){
-  const f=getF(G.fid);
-  $('#genbody').innerHTML=`
-  <h2 class="h2">Tell us about the gift</h2><p class="sub">${f.guest?`${f.n} is not on GiftWise, so we use what you told us. Three quick questions on your side.`:`${f.n}'s profile is already included. Three quick questions on your side.`}</p>
-  <div class="fld"><span class="cap">The occasion</span>${chipGroup('occ',['Birthday','Christmas','Anniversary','Thank you','Housewarming'])}</div>
-  <div class="fld"><span class="cap">What should it say?</span>${chipGroup('tone',['Heartfelt','Funny','Practical'])}</div>
-  <div class="fld"><span class="cap">Budget</span><div class="bud" id="budv">${sek(G.budget)}</div><input type="range" id="bud" min="100" max="1500" step="50" value="${G.budget}" aria-label="Budget"></div>
-  <div class="fld"><span class="cap">${f.guest?'What you told us':'From '+f.n+"'s profile"}</span><div class="chips">${f.likes.map(tagPill).join('')}</div></div>
-  <button class="btn block" style="margin-top:30px" data-act="genRun">${ic('spark')} Generate gift idea</button>`;
+const chipsFor=(key,opts)=>`<div class="chips">${opts.map(o=>`<button class="chip ${D[key]===o?'on':''}" data-act="dset" data-arg="${key}:${o}">${o}</button>`).join('')}</div>`;
+const likeChips=()=>Object.keys(TAGS).map(t=>`<button class="chip ${D.likes.includes(t)?'on':''}" data-act="dLike" data-arg="${t}">${TAGS[t].t}</button>`).join('');
+function drawDescribe(){
+  const p=D.pid&&P(D.pid);
+  shell('genBack',p?'Gift for '+p.n:'New gift',`
+  ${stepCap(1,'Describe')}
+  <h2 class="h2">${p?'Tell us about '+p.n:'Who is the gift for?'}</h2><p class="sub">${p?'We saved what you told us last time. Change anything that is new.':'A few words are enough. A close friend fills in the rest.'}</p>
+  <div class="fld"><span class="cap">Their first name</span><input class="nm-in" id="dName" type="text" value="${D.name}" placeholder="First name" autocomplete="off" aria-label="Their name"></div>
+  <div class="fld"><span class="cap">Who are they to you?</span>${chipsFor('rel',REL)}</div>
+  <div class="fld"><span class="cap">What are they into? Pick up to 3</span><div class="chips" id="dLikes" style="flex-wrap:wrap">${likeChips()}</div></div>
+  <div class="fld"><span class="cap">The occasion</span>${chipsFor('occ',OCC)}</div>
+  <div class="fld"><span class="cap">Budget</span><div class="bud" id="budv">${sek(D.budget)}</div><input type="range" id="bud" min="100" max="1500" step="50" value="${D.budget}" aria-label="Budget"></div>
+  ${p&&p.days?'':`<div class="fld"><span class="cap">Birthday (optional, for a reminder)</span><input class="nm-in" id="dDate" type="date" style="font-size:17px" value="${D.date}" aria-label="Birthday"></div>`}
+  <button class="btn block" id="dGo" style="margin-top:26px" data-act="dGo" ${D.name.trim()&&D.likes.length?'':'disabled'}>Next: ask a close friend ${ic('chev')}</button>`);
 }
-function genRun(){
-  const f=getF(G.fid);
-  const steps=[f.guest?`Reading what you told us`:`Reading ${f.n}'s profile`,`Matching ${ITEMS.length} Stockholm gifts`,'Ranking by fit and budget'];
-  $('#genbody').innerHTML=`<div class="ld"><div class="spin"></div><h2 class="h2">Finding the right gift</h2><ul class="lds">${steps.map(s=>`<li>${ic('check')}${s}</li>`).join('')}</ul></div>`;
-  const lis=$$('.lds li');
-  lis.forEach((li,i)=>setTimeout(()=>li.classList.add('ok'),500+i*650));
-  setTimeout(()=>{if(cur==='s-gen')drawResults()},2700);
+function dCheck(){const b=$('#dGo');if(b)b.disabled=!(D.name.trim()&&D.likes.length)}
+function commitPerson(){
+  let p=D.pid&&P(D.pid);
+  const nm=D.name.trim().replace(/\s+/g,' ');const n=nm[0].toUpperCase()+nm.slice(1);
+  if(!p){
+    const cols=['#62A8FF','#B9A4FF','#FF9EC0','#2FD6A3','#FFC83D'];
+    p={id:'p'+(S.people.length+1),n,c:cols[S.people.length%cols.length],rel:D.rel,days:dayDiff(D.date),likes:[],dis:[],told:null,facts:[],gifts:[]};
+    S.people.push(p);D.pid=p.id;
+    if(p.days)toast(`Reminder set: we ping you before ${n}'s birthday`);
+  }else{p.rel=D.rel;if(D.date&&!p.days)p.days=dayDiff(D.date)}
+  p.likes=D.likes.slice();p.occ=D.occ;
+  renderHome();renderPeople();
+  return p;
 }
+function drawAsk(again){
+  const p=P(D.pid);
+  FQ.by=FRIENDS.map(f=>f[0]).filter(n=>n!==p.n)[0];
+  if(p.told&&!again){
+    shell('dBack','Gift for '+p.n,`${stepCap(2,'Ask a close friend')}
+    <h2 class="h2">${p.told.by} already told us about ${p.n}</h2><p class="sub" style="margin-bottom:14px">Answered ${p.told.when}. Use it again or ask someone else.</p>
+    <div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${LQ.map((q,i)=>`<div class="kv"><span>${q.q(p.n)}</span><b>${q[p.told.ans[i]].t}</b></div>`).join('')}</div>
+    <button class="btn block" style="margin-top:22px" data-act="match">${ic('spark')} See matches</button>
+    <button class="btn ghost block" style="margin-top:10px" data-act="askAgain">Ask someone else</button>`);
+    return;
+  }
+  shell('dBack','Gift for '+p.n,`${stepCap(2,'Ask a close friend')}
+  <h2 class="h2">Who knows ${p.n} best?</h2><p class="sub" style="margin-bottom:12px">A friend or family member answers 3 quick questions by link. No sign-up, about 20 seconds.</p>
+  <div class="chips" id="fChips" style="flex-wrap:wrap">${friendChips(p)}</div>
+  <div class="msg me" style="max-width:100%;border-radius:18px;margin:16px 0" id="fMsg"></div>
+  ${[['WhatsApp','send'],['SMS','send'],['QR code','link'],['Copy link','link']].map(c=>`<button class="rc" data-act="fSend" data-arg="${c[0]}">${ic(c[1])}<span class="grow"><span class="nm">${c[0]}</span></span>${ic('chev')}</button>`).join('')}
+  <div class="row" style="margin-top:14px;gap:10px"><button class="btn ghost grow" style="padding:0 8px" data-act="fPreview">Preview friend's view</button><button class="btn ghost grow" style="padding:0 8px" data-act="match" data-arg="skip">Skip for now</button></div>`);
+  fMsg();
+}
+function friendChips(p){return FRIENDS.filter(f=>f[0]!==p.n).slice(0,4).map(f=>`<button class="chip ${FQ.by===f[0]?'on':''}" data-act="fWho" data-arg="${f[0]}">${f[0]}</button>`).join('')}
+function fMsg(){const p=P(D.pid),m=$('#fMsg');if(m)m.innerHTML=`<small>Preview of your message</small>Hi ${FQ.by}! I am picking a gift for ${p.n}. Three quick taps would help me get it right: giftwise.app/a/${slug(p.n)}`}
+function qrSvg(k){
+  const N=25,r=rng(seed(k)),cells=[];
+  const fin=(x,y)=>(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+  let d='';
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    let on;
+    if(fin(x,y)){const cx=x<8?x:x-(N-7),cy=y<8?y:y-(N-7);on=(cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4))&&cx<7&&cy<7}
+    else on=r()>.52;
+    if(on)d+=`M${x} ${y}h1v1h-1z`;
+  }
+  return `<svg viewBox="-1 -1 ${N+2} ${N+2}" style="width:200px;height:200px;display:block;margin:0 auto" shape-rendering="crispEdges"><path d="${d}" fill="#161A33"/></svg>`;
+}
+function sendTo(ch){
+  const p=P(D.pid);
+  if(ch==='QR code'){
+    openSheet(`<p class="cap">Demo QR code</p><h2 class="h2" style="margin:8px 0 12px">Let ${FQ.by} scan this</h2><div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;margin-bottom:14px">${qrSvg('qr'+p.n)}</div><p class="fine" style="margin:0 0 14px">Opens the three questions about ${p.n}. Demo code, not scannable.</p><button class="btn block dark" data-act="fSent" data-arg="QR code">Done, ${FQ.by} scanned it</button>`);
+    return;
+  }
+  sentVia(ch);
+}
+function sentVia(ch){
+  closeSheet();
+  const p=P(D.pid),tok=++FQ.tok;
+  toast(ch==='Copy link'?'Link copied. Send it anywhere.':`Sent via ${ch}`);
+  const steps=[`Link sent to ${FQ.by}`,`${FQ.by} opens the questions`,`${FQ.by} answers 3 taps`];
+  shell('dBack','Gift for '+p.n,`${stepCap(2,'Ask a close friend')}<div class="ld" style="padding-top:40px"><div class="spin"></div><h2 class="h2">Waiting for ${FQ.by}</h2><ul class="lds">${steps.map(s=>`<li>${ic('check')}${s}</li>`).join('')}</ul></div>`);
+  $$('.lds li').forEach((li,i)=>setTimeout(()=>li.classList.add('ok'),400+i*650));
+  setTimeout(()=>{if(cur==='s-gen'&&FQ.tok===tok)gotAnswers(pickAns(p))},2600);
+}
+const pickAns=p=>{ // simulated friend answers that echo what you described
+  const l=p.likes;
+  return [l.includes('experiences')?'a':'b',l.includes('cozy')?'b':'a',l.includes('treats')?'a':'b'];
+};
+function gotAnswers(ans){
+  const p=P(D.pid);p.told={by:FQ.by,ans,when:'just now'};
+  renderHome();renderPeople();
+  shell('dBack','Gift for '+p.n,`${stepCap(2,'Ask a close friend')}
+  <h2 class="h2">${FQ.by} answered</h2><p class="sub" style="margin-bottom:14px">Fresh insight about ${p.n}, in about 20 seconds.</p>
+  <div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px">${LQ.map((q,i)=>`<div class="kv"><span>${q.q(p.n)}</span><b>${q[ans[i]].t}</b></div>`).join('')}</div>
+  <button class="btn block" style="margin-top:22px" data-act="match">${ic('spark')} See matches</button>`);
+  toast(FQ.by+' answered');
+}
+let ask=null;
+function drawQ(){
+  const it=ask.items[ask.i],p=P(D.pid);
+  openSheet(`<p class="cap">${FQ.by}'s view, ${ask.i+1} of 3</p><h2 class="h2" style="margin:8px 0 8px">${it.q(p.n)}</h2><button class="big a" data-act="fAns" data-arg="a">${it.a.t}</button><button class="big b" data-act="fAns" data-arg="b">${it.b.t}</button>`);
+}
+
 function ranked(){
-  const f=getF(G.fid),w={};f.likes.forEach(t=>w[t]=1);
-  const brief={budget:G.budget,tone:TONE[G.tone]};
-  return ITEMS.map(it=>{const j=G.seed?((seed(it.id+G.seed)%100)/100-.5)*1.8:0;return{it,s:score(it,w,f.dis,brief,j)}}).sort((a,b)=>b.s-a.s).slice(0,3);
+  const p=P(D.pid),w={};
+  p.likes.forEach(t=>w[t]=(w[t]||0)+1);friendTags(p).forEach(t=>w[t]=(w[t]||0)+2);
+  const owned=p.gifts.map(g=>g.id);
+  const all=ITEMS.map(it=>{const j=D.seed?((seed(it.id+D.seed)%100)/100-.5)*1.8:0;return{it,s:score(it,w,p.dis,{budget:D.budget},j)}}).sort((a,b)=>b.s-a.s);
+  const skipped=all.slice(0,3).filter(x=>owned.includes(x.it.id)).map(x=>x.it);
+  return{top:all.filter(x=>!owned.includes(x.it.id)).slice(0,3),skipped};
 }
-function reasons(it,f){
-  const r=[];
-  it.t.filter(t=>f.likes.includes(t)).forEach(t=>r.push(f.guest?`You said ${f.n} likes ${TAGS[t].t.toLowerCase()}`:`${f.n} swiped right on ${TAGS[t].t.toLowerCase()}`));
-  if(it.p<=G.budget*1.15)r.push(`Fits your ${sek(G.budget)} budget`);
-  if(it.v===TONE[G.tone])r.push(`Feels ${G.tone.toLowerCase()}`);
+function reasons(it,p){
+  const r=[],ft=friendTags(p);
+  it.t.filter(t=>ft.includes(t)).slice(0,1).forEach(t=>r.push(`${p.told.by} says ${p.n} is into ${TAGS[t].t.toLowerCase()}`));
+  it.t.filter(t=>p.likes.includes(t)&&!ft.includes(t)).slice(0,1).forEach(t=>r.push(`You said ${p.n} likes ${TAGS[t].t.toLowerCase()}`));
+  if(it.p<=D.budget*1.15)r.push(`Fits your ${sek(D.budget)} budget`);
   r.push(`Made by ${it.mk}, ${it.ct}`);
   return r.slice(0,3);
 }
 function drawResults(){
-  const f=getF(G.fid),r=ranked(),[a,...rest]=r;
-  $('#genbody').innerHTML=`
-  <h2 class="h2">Best match for ${f.n}</h2><p class="sub" style="margin-bottom:16px">${G.occ}, ${G.tone.toLowerCase()}, around ${sek(G.budget)}.</p>
+  const p=P(D.pid),{top,skipped}=ranked(),[a,...rest]=top;
+  shell('dBack','Gift for '+p.n,`${stepCap(3,'Match')}
+  <h2 class="h2">Best match for ${p.n}</h2><p class="sub" style="margin-bottom:16px">${D.occ}, around ${sek(D.budget)}. ${p.told?`Based on ${p.told.by}'s answers and your description.`:'Based on your description.'}</p>
   <button class="top" data-act="item" data-arg="${a.it.id}">${itemArt(a.it)}<div class="tx"><div class="row between"><span class="mt">${pctF(a.s)}% match</span><span class="h3">${sek(a.it.p)}</span></div><h3 class="h2" style="margin-top:10px">${a.it.n}</h3><p class="sub">${a.it.mk}, ${a.it.ct}</p>
-  <ul class="why">${reasons(a.it,f).map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul></div></button>
+  <ul class="why">${reasons(a.it,p).map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul></div></button>
   <h3 class="sec" style="margin-top:24px">More ideas</h3>
   ${rest.map(x=>`<button class="sm-row" data-act="item" data-arg="${x.it.id}">${itemArt(x.it)}<span class="grow" style="padding:8px 0"><b>${x.it.n}</b><br><span class="sub" style="font-size:13px">${x.it.mk}</span><br><span class="mt" style="font-size:12px;margin-top:4px">${pctF(x.s)}% match</span></span><b>${sek(x.it.p)}</b></button>`).join('')}
-  <div class="row" style="margin-top:22px;gap:10px"><button class="btn ghost grow" data-act="genEdit">Edit answers</button><button class="btn dark grow" data-act="genAgain">${ic('spark')} Again</button></div>`;
+  ${skipped.length?`<div class="note">${ic('check')}<span>Skipped "${skipped[0].n}". You already gave it to ${p.n}.</span></div>`:''}
+  <div class="row" style="margin-top:22px;gap:10px"><button class="btn ghost grow" data-act="dBack">Edit answers</button><button class="btn dark grow" data-act="again">${ic('spark')} Again</button></div>`);
   $('#genbody').scrollTop=0;
+}
+function runMatch(){
+  const p=P(D.pid);
+  const steps=[p.told?`Reading ${p.told.by}'s answers about ${p.n}`:`Reading what you told us`,`Matching ${ITEMS.length} Stockholm gifts`,'Skipping gifts you already gave'];
+  shell('dBack','Gift for '+p.n,`${stepCap(3,'Match')}<div class="ld" style="padding-top:40px"><div class="spin"></div><h2 class="h2">Finding the right gift</h2><ul class="lds">${steps.map(s=>`<li>${ic('check')}${s}</li>`).join('')}</ul></div>`);
+  $$('.lds li').forEach((li,i)=>setTimeout(()=>li.classList.add('ok'),400+i*600));
+  setTimeout(()=>{if(cur==='s-gen')drawResults()},2300);
 }
 
 /* ---------- item sheet + checkout ---------- */
-let coupon=true;
 function openItem(id){
-  const it=itemById(id);coupon=S.bonus>=0&&!S.used;
-  drawItem(it);
-}
-function drawItem(it){
-  const has=!S.used;
-  const price=has&&coupon?it.p*.9:it.p;
+  const it=itemById(id);
   openSheet(`<div class="shart">${itemArt(it)}</div>
   <div class="row between"><span class="badge">${ic('pin').replace('class="ic "','class="ic" style="width:12px;height:12px"')} ${it.ct}</span><span class="sub" style="font-size:13px">Recommended by ${it.f} friends</span></div>
   <h2 class="h2" style="margin-top:10px">${it.n}</h2><p class="sub" style="margin-top:2px">${it.mk}</p>
   <p style="margin-top:12px">${it.d}</p>
-  <p class="fine" style="text-align:left;margin-top:10px">Maker keeps 82%. Pickup or bike courier in Stockholm.</p>
-  ${has?`<button class="chk" data-act="coupon" data-arg="${it.id}"><span class="cb ${coupon?'on':''}">${ic('check')}</span><span style="text-align:left">Apply WELCOME10 (10%)</span></button>`:'<div style="height:14px"></div>'}
-  <button class="btn block" data-act="buy" data-arg="${it.id}">Buy for ${sek(price)}</button>
+  <p class="fine" style="text-align:left;margin-top:10px">Pickup or bike courier in Stockholm.</p>
+  <div style="height:10px"></div>
+  <button class="btn block" data-act="buy" data-arg="${it.id}">Buy for ${sek(it.p)}</button>
   <p class="fine">Prototype with demo makers. No payment is taken.</p>`);
 }
 function buy(id){
-  const it=itemById(id),price=!S.used&&coupon?it.p*.9:it.p;
-  if(!S.used&&coupon)S.used=true;
-  openSheet(`<div class="ok-ring">${ic('check')}</div><h2 class="h2" style="text-align:center">Order placed</h2><p class="sub" style="text-align:center;margin:8px 0 18px">${it.mk} is wrapping "${it.n}". ${sek(price)} paid.</p><button class="btn block dark" data-act="closeSheet">Done</button>`);
-  renderMe();
+  const it=itemById(id),p=D.pid&&P(D.pid);
+  let saved='';
+  if(p&&cur==='s-gen'){p.gifts.unshift({id,occ:D.occ,yr:2026});saved=` Saved to ${p.n}'s page: gift history and next year's reminder.`;renderPeople()}
+  openSheet(`<div class="ok-ring">${ic('check')}</div><h2 class="h2" style="text-align:center">Order placed</h2><p class="sub" style="text-align:center;margin:8px 0 18px">${it.mk} is wrapping "${it.n}". ${sek(it.p)} paid.${saved}</p><button class="btn block dark" data-act="done">Done</button>`);
 }
-
-/* ---------- ask flow (bonus + Elin questions) ---------- */
-let ask=null;
-function drawAsk(){
-  const it=ask.items[ask.i];
-  openSheet(`<p class="cap">${ask.title}, ${ask.i+1} of ${ask.items.length}</p><h2 class="h2" style="margin:8px 0 8px">${it.q}</h2><button class="big a" data-act="ask" data-arg="a">${ask.label(it,'a')}</button><button class="big b" data-act="ask" data-arg="b">${ask.label(it,'b')}</button>`);
-}
-
-/* ---------- group ---------- */
-function drawGroup(){
-  $('#s-group').innerHTML=`
-  <div class="topbar"><button class="iconbtn" data-act="backMain" aria-label="Back">${ic('back')}</button><span>Group gift</span><span style="width:44px"></span></div>
-  <div class="body" id="gscroll">
-    <h1 class="h1 sm">${GR.t}</h1><p class="sub" style="margin:4px 0 14px">${GR.days?`In ${GR.days} days. `:''}${GR.app?`${GR.n} is on GiftWise, so the picks come from their profile.`:`${GR.n} is not on GiftWise, so friends fill in the gaps.`}</p>
-    <div class="stack">${GR.mem.map(m=>av(m.n,m.c,'s '+(m.n==='You'||GR.app||GR.votes[m.n]?'':'todo')).replace('aria-hidden="true"',`aria-label="${m.n}"`)).join('')}</div>
-    <div class="seg" role="tablist">${[['ideas','Ideas'],['chat','Chat'],['split','Split']].map(t=>`<button role="tab" data-act="gtab" data-arg="${t[0]}" class="${GR.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
-    <div id="gbody"></div>
-  </div>`;
-  drawGBody();
-}
-function drawGBody(){
-  $$('#s-group .seg button').forEach(b=>b.classList.toggle('on',b.dataset.arg===GR.tab));
-  const b=$('#gbody');
-  if(GR.tab==='ideas')b.innerHTML=ideasHTML();
-  else if(GR.tab==='chat'){b.innerHTML=`<div class="msgs" id="msgs"></div><div class="composer"><input id="chatin" type="text" placeholder="Message the group" aria-label="Message"><button class="iconbtn" data-act="gSend" aria-label="Send">${ic('send')}</button></div>`;drawMsgs()}
-  else b.innerHTML=splitHTML();
-}
-function ideasHTML(){
-  if(GR.app){const f=getF(GR.fid),w={};f.likes.forEach(t=>w[t]=1);const recs=ITEMS.filter(i=>i.p<=800&&i.t.length).map(i=>({it:i,s:score(i,w,f.dis,null)})).sort((a,b)=>b.s-a.s).slice(0,3);return appIdeas(f,recs)}
-  const ans=Object.keys(GR.votes).length,you=!!GR.votes.You;
-  const w=collate();
-  const recs=ITEMS.filter(i=>i.p<=800&&i.t.length).map(i=>({it:i,s:score(i,w,[],null)})).sort((a,b)=>b.s-a.s).slice(0,3);
-  const bars=LQ.map((q,i)=>{let a=0,bb=0;Object.values(GR.votes).forEach(v=>v[i]==='a'?a++:bb++);const tot=a+bb||1;
-    return `<div class="qb"><p>${q.q}</p><div class="split"><i style="width:${a/tot*100}%;background:var(--sun)"></i><i style="width:${bb/tot*100}%;background:var(--sky)"></i></div><div class="lab"><span>${q.a.t} ${a}</span><span>${bb} ${q.b.t}</span></div></div>`}).join('');
-  return `
-  <div class="grp" style="cursor:default"><div class="row"><div class="grow"><b class="h3">${ans} of ${GR.mem.length} have answered</b><p style="font-size:14px">${you?'Thanks, your answers are in.':'Your turn. It takes 20 seconds.'}</p></div></div>
-  ${you?'':`<div class="row"><button class="btn block dark" data-act="gAsk">Answer 3 questions about ${GR.n}</button></div>`}${GR.votes[lastN()]?'':`<div class="row"><button class="btn block ghost" data-act="gAskMore">${ic('send')} Ask a close friend</button></div>`}</div>
-  <h3 class="sec">What the group knows</h3>${bars}
-  <h3 class="sec">Picks for ${GR.n}</h3><p class="sub" style="margin:-4px 0 4px">Based on ${ans} of ${GR.mem.length} answers.${you?'':' Add yours to sharpen them.'}</p>
-  ${recs.map(x=>`<div class="sm-row" style="${GR.chosen===x.it.id?'background:var(--mint)':''}"><button class="row grow" style="min-width:0" data-act="item" data-arg="${x.it.id}">${itemArt(x.it)}<span class="grow" style="padding:8px 0"><b>${x.it.n}</b><br><span class="sub" style="font-size:13px;color:inherit">${sek(x.it.p)}, ${x.it.mk}</span><br><span class="mt" style="font-size:12px;margin-top:4px">${pctG(x.s)}% match</span></span></button><button class="btn sm ${GR.chosen===x.it.id?'ghost':''}" data-act="gPick" data-arg="${x.it.id}">${GR.chosen===x.it.id?'Picked':'Pick'}</button></div>`).join('')}`;
-}
-function drawMsgs(){
-  const m=$('#msgs');if(!m)return;
-  m.innerHTML=GR.msgs.map(x=>x.sys?`<div class="msg sys">${x.sys}</div>`:x.w==='You'?`<div class="msg me">${x.t}</div>`:`<div class="msg"><small>${x.w}</small>${x.t}</div>`).join('');
-  const sc=$('#gscroll');if(sc)sc.scrollTop=sc.scrollHeight;
-}
-function splitHTML(){
-  const it=GR.chosen&&itemById(GR.chosen);
-  if(!it)return `<div class="qb" style="text-align:center;padding:26px 18px"><b class="h3">No gift picked yet</b><p class="sub" style="margin:6px 0 16px">Pick one of the ideas first. Then the cost is split between everyone.</p><button class="btn" data-act="gtab" data-arg="ideas">See ideas</button></div>`;
-  const N=GR.mem.length,share=it.p/N,paidN=GR.mem.filter(m=>GR.paid[m.n]).length,all=paidN===N;
-  return `
-  <div class="sm-row" style="margin-top:0">${itemArt(it)}<span class="grow" style="padding:8px 0"><b>${it.n}</b><br><span class="sub" style="font-size:13px">${it.mk}</span></span><b>${sek(it.p)}</b></div>
-  <div class="row between" style="margin-top:18px"><b class="h3">${sek(share)} each</b><span class="sub">${sek(share*paidN)} of ${sek(it.p)}</span></div>
-  <div class="bar"><i style="width:${paidN*100/N}%"></i></div>
-  <div style="background:#fff;border:2px solid var(--ink);border-radius:18px;padding:0 14px;margin-top:12px">
-  ${GR.mem.map(m=>{const p=GR.paid[m.n];return `<div class="mrow">${av(m.n,m.c,'s')}<b class="grow">${m.n}</b>${p?`<span class="stt ok">Paid</span>`:m.n==='You'?`<button class="btn sm" data-act="gPay">Pay ${sek(share)}</button>`:`<button class="btn sm ghost" data-act="gNudge" data-arg="${m.n}">Nudge</button>`}</div>`}).join('')}</div>
-  <button class="btn block ${all?'mint':''}" style="margin-top:18px" data-act="gOrder" ${all?'':'disabled'}>${all?`Order from ${it.mk}`:'Order when everyone has paid'}</button>`;
-}
-function say(w,t){GR.msgs.push(w==='sys'?{sys:t}:{w,t});if(GR.tab==='chat')drawMsgs()}
 
 /* ---------- actions ---------- */
 const A={};
 A.start=()=>{go('s-name');setTimeout(()=>{const i=$('#nameIn');i&&i.focus({preventScroll:true})},450)};
-A.swipe1=a=>deck1&&deck1.swipe(+a);
-A.swipe2=a=>deck2&&deck2.swipe(+a);
-A.vis=(a,el)=>{S.visible=!S.visible;el.classList.toggle('on',S.visible);el.setAttribute('aria-checked',S.visible);if($('#p-me'))renderMe();toast(S.visible?'Friends can see your profile':'Your profile is hidden')};
-A.enter=()=>{renderAll();tab('home');go('s-main')};
+A.nameGo=()=>{const v=$('#nameIn').value.trim().replace(/\s+/g,' ');if(!v)return;S.name=v[0].toUpperCase()+v.slice(1);renderAll();tab('home');go('s-main')};
 A.tab=n=>tab(n);
-A.backMain=()=>{go('s-main');renderHome();renderFriends()};
-A.friend=id=>openFriend(id);
-A.gen=id=>{closeSheet();openGen(id)};
-A.genBack=()=>{if(getF(G.fid).guest){go('s-main');renderHome();renderFriends()}else openFriend(G.fid)};
-A.gset=a=>{const [k,v]=a.split(':');G[k]=v;drawGenForm()};
-A.genRun=()=>genRun();
-A.genEdit=()=>drawGenForm();
-A.genAgain=()=>{G.seed++;genRun()};
+A.backMain=()=>{go('s-main');renderHome();renderPeople()};
+A.person=id=>openPerson(id);
+A.gen=id=>{closeSheet();openGen(id||null)};
+A.who=()=>openSheet(`<h2 class="h2" style="margin-bottom:6px">Who is the gift for?</h2><p class="sub" style="margin-bottom:12px">Pick someone you saved or describe someone new.</p>${S.people.map(p=>`<button class="rc" data-act="gen" data-arg="${p.id}">${av(p.n,p.c)}<span class="grow"><span class="nm">${p.n}</span><br><span class="ps">${p.rel}${p.days?', birthday in '+p.days+' days':''}</span></span>${ic('chev')}</button>`).join('')}<button class="rc" data-act="gen" data-arg=""><span class="av" style="background:#fff;border:2px dashed var(--ink)">+</span><span class="grow"><span class="nm">Someone new</span><br><span class="ps">Describe them in a few taps</span></span>${ic('chev')}</button>`);
+A.genBack=()=>{go('s-main');renderHome();renderPeople()};
+A.dset=a=>{const [k,...v]=a.split(':');D[k]=v.join(':');const n=$('#dName'),dt=$('#dDate');if(n)D.name=n.value;if(dt)D.date=dt.value;drawDescribe()};
+A.dLike=t=>{const i=D.likes.indexOf(t);if(i>=0)D.likes.splice(i,1);else if(D.likes.length<3)D.likes.push(t);else toast('Up to 3, to keep matches sharp');$('#dLikes').innerHTML=likeChips();dCheck()};
+A.dGo=()=>{if(!D.name.trim()||!D.likes.length)return;commitPerson();drawAsk()};
+A.dBack=()=>{if(cur==='s-gen')drawDescribe()};
+A.fWho=n=>{FQ.by=n;$('#fChips').innerHTML=friendChips(P(D.pid));fMsg()};
+A.fSend=ch=>sendTo(ch);
+A.fSent=ch=>sentVia(ch);
+A.fPreview=()=>{ask={items:LQ,i:0,votes:[]};drawQ()};
+A.fAns=k=>{ask.votes.push(k);if(ask.i<2){ask.i++;drawQ()}else{closeSheet();FQ.tok++;gotAnswers(ask.votes)}};
+A.askAgain=()=>drawAsk(true);
+A.match=()=>runMatch();
+A.again=()=>{D.seed++;runMatch()};
 A.item=id=>openItem(id);
-A.coupon=id=>{coupon=!coupon;drawItem(itemById(id))};
 A.buy=id=>buy(id);
+A.done=()=>{closeSheet();const pid=D.pid;if(cur==='s-gen'&&pid){renderAll();openPerson(pid);toast('Saved. We will remind you next year.')}};
 A.closeSheet=()=>closeSheet();
 A.cat=c=>{cat=c;if($('#p-market').classList.contains('on')===false)tab('market');renderMarket();$('#p-market').scrollTop=0};
-A.who=()=>openSheet(`<h2 class="h2" style="margin-bottom:6px">Who is the gift for?</h2><p class="sub" style="margin-bottom:12px">We use their profile to find matches.</p>${S.friends.map(id=>{const f=getF(id);return `<button class="rc" data-act="gen" data-arg="${id}">${av(f.n,f.c)}<span class="grow"><span class="nm">${f.n}</span><br><span class="ps">${f.persona}</span></span>${ic('chev')}</button>`}).join('')}${S.guests.map(g=>`<button class="rc" data-act="gen" data-arg="${g.id}">${av(g.n,g.c)}<span class="grow"><span class="nm">${g.n}</span><br><span class="ps">Not on GiftWise</span></span>${ic('chev')}</button>`).join('')}<button class="rc" data-act="guest"><span class="av" style="background:#fff;border:2px dashed var(--ink)">+</span><span class="grow"><span class="nm">Someone without a profile</span><br><span class="ps">Tell us what they like</span></span>${ic('chev')}</button>${GROUPS.map(g=>`<button class="rc" data-act="group" data-arg="${g.id}">${av(g.n,'#FFC83D')}<span class="grow"><span class="nm">${g.n}, with friends</span><br><span class="ps">Group gift${g.app?'':', not on GiftWise'}</span></span>${ic('chev')}</button>`).join('')}<button class="rc" data-act="newGroup"><span class="av" style="background:#fff;border:2px dashed var(--ink)">+</span><span class="grow"><span class="nm">New group gift</span><br><span class="ps">Friends pitch in together</span></span>${ic('chev')}</button>`);
-A.addSheet=()=>{
-  const left=Object.keys(SUG).filter(id=>!S.friends.includes(id));
-  openSheet(`<h2 class="h2" style="margin-bottom:6px">Add a friend</h2><p class="sub" style="margin-bottom:12px">You get access to what they chose to share.</p>${left.length?left.map(id=>{const f=SUG[id];return `<div class="rc"><span class="row grow">${av(f.n,f.c)}<span><span class="nm">${f.n}</span><br><span class="ps">On GiftWise</span></span></span><button class="btn sm" data-act="addFriend" data-arg="${id}">Add</button></div>`}).join(''):'<p class="sub">Everyone you know on GiftWise is already here.</p>'}<button class="btn ghost block" style="margin-top:16px" data-act="invite">${ic('link')} Invite someone new</button>`);
-};
-A.addFriend=id=>{S.friends.push(id);closeSheet();renderFriends();renderHome();toast(`${SUG[id].n} added. You can see their preferences now.`)};
-A.invite=()=>{
-  try{navigator.clipboard.writeText(`https://giftwise.app/i/${(S.name.toUpperCase().replace(/[^A-Z0-9]/g,'')||'ME')}-7Q4`).catch(()=>{})}catch(_){}
-  S.invited=Math.min(3,S.invited+1);renderMe();
-  toast(S.invited>=3?'INVITE15 unlocked: 15% off':`Invite link copied. ${S.invited} of 3 joined (demo)`);
-};
-A.bonus=()=>{
-  if(S.bonus>=5)return;
-  ask={title:'Bonus',items:BONUS,i:S.bonus,label:(it,k)=>it[k],done(i,k){S.extra.push([BONUS[i].q,BONUS[i][k]]);S.bonus++;renderMe();renderHome();if(S.bonus>=5){closeSheet();toast('THANKS5 unlocked: 50 kr off')}else{ask.i=S.bonus;drawAsk()}}};
-  drawAsk();
-};
-A.gAsk=()=>{
-  ask={title:'About '+GR.n,items:LQ,i:0,label:(it,k)=>it[k].t,votes:[],done(i,k){this.votes.push(k);if(i<LQ.length-1){this.i=i+1;drawAsk()}else{GR.votes.You=this.votes;closeSheet();say('sys',`You answered the questions about ${GR.n}.`);drawGroup();toast('Picks updated with your answers')}}};
-  drawAsk();
-};
-A.ask=k=>{if(!ask)return;const i=ask.i;ask.done(i,k)};
-A.group=id=>{closeSheet();if(id){const g=GROUPS.find(x=>x.id===id);if(g)GR=g}drawGroup();go('s-group')};
-A.gtab=t=>{GR.tab=t;drawGBody()};
-A.gPick=id=>{
-  if(GR.chosen===id)return;
-  GR.chosen=id;GR.paid={};const it=itemById(id);
-  say('sys',`You picked "${it.n}" for ${sek(it.p)}, ${sek(it.p/GR.mem.length)} each.`);
-  drawGBody();toast('Picked. See the Split tab to pay your share.');
-};
-A.gSend=()=>{
-  const el=$('#chatin');const v=el&&el.value.trim();if(!v)return;
-  say('You',v);el.value='';
-  const rep=['Sounds good to me.','Love that idea.','I can pay my share tonight.','Perfect, let us lock it in.'];
-  setTimeout(()=>say(Math.random()<.5?'Maja':'Oskar',rep[Math.floor(Math.random()*rep.length)]),1100);
-};
-A.gPay=()=>{
-  GR.paid.You=true;say('sys','You paid your share.');drawGBody();
-  const g=GR;g.mem.filter(m=>m.n!=='You').slice(0,2).forEach((m,i)=>setTimeout(()=>{g.paid[m.n]=true;g.msgs.push({sys:m.n+' paid their share.'});if(GR===g&&GR.tab==='split')drawGBody()},900+i*1000));
-};
-A.gNudge=n=>{
-  toast(`Reminder sent to ${n}`);
-  setTimeout(()=>{GR.paid[n]=true;say('sys',`${n} paid their share.`);if(GR.tab==='split')drawGBody();if(GR.mem.every(m=>GR.paid[m.n]))toast('Everyone has paid')},1400);
-};
-A.gOrder=()=>{
-  const it=itemById(GR.chosen);
-  openSheet(`<div class="ok-ring">${ic('check')}</div><h2 class="h2" style="text-align:center">Ordered for ${GR.n}</h2><p class="sub" style="text-align:center;margin:8px 0 18px">${it.mk} will deliver "${it.n}" before the birthday. Everyone gets a receipt.</p><button class="btn block dark" data-act="closeSheet">Done</button>`);
-  say('sys',`Order placed with ${it.mk}.`);
-};
+A.rem=id=>{const p=P(id);p.rem=p.rem===false?true:false;openPerson(id);toast(p.rem===false?'Reminder off':'Reminder on')};
 
-A.gAskMore=()=>openSheet(`<p class="cap">Ask a close friend</p><h2 class="h2" style="margin:8px 0 6px">Who knows ${GR.n} best?</h2><p class="sub" style="margin-bottom:14px">Three taps, no sign-up, about 20 seconds.</p>
-<div class="msg me" style="max-width:100%;border-radius:18px;margin-bottom:14px"><small>Preview of your message</small>Hi! I am picking a gift for ${GR.n}. Three quick taps would help me get it right: giftwise.app/a/${GR.n.toLowerCase().replace(/[^a-z]/g,'')}</div>
-${[['WhatsApp','send'],['SMS','send'],['Copy link','link']].map(c=>`<button class="rc" data-act="gSendTo" data-arg="${c[0]}">${ic(c[1])}<span class="grow"><span class="nm">${c[0]}</span></span>${ic('chev')}</button>`).join('')}`);
-A.gSendTo=ch=>{
-  closeSheet();
-  const sn=lastN();if(GR.votes[sn])return;const g=GR;
-  toast(ch==='Copy link'?'Link copied. Send it anywhere.':`Sent via ${ch}`);
-  say('sys',`You asked ${sn} via ${ch}.`);
-  setTimeout(()=>{g.votes[sn]=['a','b','a'];g.msgs.push({sys:`${sn} answered the questions about ${g.n}.`});if(cur==='s-group'&&GR===g)drawGroup();toast(sn+' answered. Picks updated.')},2200);
-};
-
-const TOUR=[
-  {sc:'card',bg:'#FFC83D',t:'Your persona is your wish list',d:'Friends you accept see your loves and a short cheat sheet. Never your messages. Switch it off anytime under Me.'},
-  {sc:'map',bg:'#B9A4FF',t:'Three matches in seconds',d:'Tap a friend, set budget and occasion. GiftWise ranks gifts from Stockholm makers by their persona.'},
-  {sc:'bouquet',bg:'#FF9EC0',t:'Gift together, save together',d:'Split a group gift, ask a close friend three quick questions, and unlock 10% on your first order.'}
-];
-let tourI=0;
-function drawTour(){
-  const s=TOUR[tourI],last=tourI===TOUR.length-1;
-  $('#s-tour').innerHTML=`<div class="tour-top"><div class="prog">${TOUR.map((_,i)=>`<i class="${i<=tourI?'on':''}"></i>`).join('')}</div><button class="skip" data-act="enter">Skip</button></div>
-  <div class="body" style="display:flex;flex-direction:column"><div class="tour-art">${pic('tour'+tourI,s.sc,s.bg)}</div>
-  <p class="tour-n">Step ${tourI+1} of ${TOUR.length}</p><h2 class="h2">${s.t}</h2><p class="sub" style="margin-top:10px">${s.d}</p>
-  <div style="flex:1;min-height:20px"></div><button class="btn block" data-act="${last?'enter':'tourNext'}">${last?'Enter GiftWise':'Next'}</button></div>`;
-}
-A.nameGo=()=>{const v=$('#nameIn').value.trim().replace(/\s+/g,' ');if(!v)return;S.name=v[0].toUpperCase()+v.slice(1);initDeck1();go('s-sw1')};
-A.tour=()=>{tourI=0;drawTour();go('s-tour')};
-A.tourNext=()=>{tourI=Math.min(tourI+1,TOUR.length-1);drawTour()};
-document.addEventListener('input',e=>{if(e.target.id==='nameIn'){const v=e.target.value.trim();const a=$('#nameAv');a.textContent=v?v[0].toUpperCase():'?';a.classList.add('pop');setTimeout(()=>a.classList.remove('pop'),160);$('#nameGo').disabled=!v}});
-document.addEventListener('keydown',e=>{if(e.target.id==='nameIn'&&e.key==='Enter'){e.preventDefault();A.nameGo()}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const fn=A[t.dataset.act];if(fn)fn(t.dataset.arg,t,e);
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='nameIn'){const v=e.target.value.trim();const a=$('#nameAv');a.textContent=v?v[0].toUpperCase():'?';a.classList.add('pop');setTimeout(()=>a.classList.remove('pop'),160);$('#nameGo').disabled=!v}
+  if(id==='dName'){D.name=e.target.value;dCheck()}
+  if(id==='dDate')D.date=e.target.value;
+  if(id==='bud'){D.budget=+e.target.value;$('#budv').textContent=sek(D.budget)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='nameIn'&&e.key==='Enter'){e.preventDefault();A.nameGo();return}
+  if(e.key==='Escape')closeSheet();
+});
 
 /* swipe down to close bottom sheets */
 (function(){
@@ -1010,88 +856,14 @@ document.addEventListener('keydown',e=>{if(e.target.id==='nameIn'&&e.key==='Ente
   sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);
 })();
 
-/* ---------- someone without a profile ---------- */
-const GCOL=['#62A8FF','#B9A4FF','#FF9EC0','#2FD6A3','#FFC83D'];
-let GN={name:'',likes:[],date:''};
-const dayDiff=d=>{if(!d)return 0;const n=Math.ceil((new Date(d+'T00:00:00')-new Date())/864e5);return n>0?n:0};
-const likeChips=()=>Object.keys(TAGS).map(t=>`<button class="chip ${GN.likes.includes(t)?'on':''}" data-act="gLike" data-arg="${t}">${TAGS[t].t}</button>`).join('');
-A.guest=()=>{
-  GN={name:'',likes:[],date:''};
-  openSheet(`<p class="cap">No profile needed</p><h2 class="h2" style="margin:8px 0 6px">Who is the gift for?</h2><p class="sub">They do not need the app. Tell us a little and we match.</p>
-  <input class="nm-in" id="gName" type="text" placeholder="Their first name" autocomplete="off" aria-label="Their name">
-  <div class="fld" style="margin-top:14px"><span class="cap">What do they like? Pick up to 3</span><div class="chips" id="gLikes" style="flex-wrap:wrap">${likeChips()}</div></div>
-  <div class="fld" style="margin-top:14px"><span class="cap">Birthday (optional, for a reminder)</span><input class="nm-in" id="gDate" type="date" style="font-size:17px" aria-label="Birthday"></div>
-  <button class="btn block" id="gGo" style="margin-top:18px" data-act="guestGo" disabled>${ic('spark')} Find gift ideas</button>`);
-};
-A.gLike=t=>{const i=GN.likes.indexOf(t);if(i>=0)GN.likes.splice(i,1);else if(GN.likes.length<3)GN.likes.push(t);else toast('Up to 3, to keep matches sharp');$('#gLikes').innerHTML=likeChips()};
-A.guestGo=()=>{
-  const n=GN.name.trim().replace(/\s+/g,' ');if(!n)return;
-  const id='x'+(S.guests.length+1),name=n[0].toUpperCase()+n.slice(1);
-  const likes=GN.likes.length?GN.likes.slice():['prints'];
-  const d=dayDiff(GN.date);
-  GUEST[id]={n:name,c:GCOL[S.guests.length%GCOL.length],likes,dis:[],tr:{},facts:[],persona:'Profile built by you',guest:true,upd:'today',id};
-  S.guests.push({id,n:name,c:GUEST[id].c,days:d});
-  closeSheet();renderHome();
-  if(d)toast(`Reminder set: we ping you before ${name}'s birthday`);
-  openGen(id);
-};
-document.addEventListener('input',e=>{
-  if(e.target.id==='gName'){GN.name=e.target.value;$('#gGo').disabled=!e.target.value.trim()}
-  if(e.target.id==='gDate')GN.date=e.target.value;
-  if(e.target.id==='ngName'){NG.name=e.target.value;ngCheck()}
-  if(e.target.id==='ngDate')NG.date=e.target.value;
-});
 
-/* ---------- new group gift ---------- */
-let NG={who:'maja',name:'',date:'',join:[]};
-function ngWhoHTML(){return `${S.friends.map(id=>{const f=getF(id);return `<button class="chip ${NG.who===id?'on':''}" data-act="ngWho" data-arg="${id}">${f.n}</button>`}).join('')}<button class="chip ${NG.who==='other'?'on':''}" data-act="ngWho" data-arg="other">Someone without the app</button>`}
-function ngJoinHTML(){return S.friends.filter(id=>id!==NG.who).map(id=>{const f=getF(id);return `<button class="chip ${NG.join.includes(id)?'on':''}" data-act="ngJoin" data-arg="${id}">${f.n}</button>`}).join('')+`<span class="chip" style="border-style:dashed;font-weight:600">+ more by link</span>`}
-function ngCheck(){const b=$('#ngGo');if(b)b.disabled=NG.who==='other'&&!NG.name.trim()}
-A.newGroup=()=>{
-  NG={who:S.friends[0]||'other',name:'',date:'',join:S.friends.slice(1)};
-  openSheet(`<p class="cap">Gift together</p><h2 class="h2" style="margin:8px 0 6px">New group gift</h2><p class="sub">Friends pick and pay together. The recipient can be on GiftWise or not.</p>
-  <div class="fld" style="margin-top:14px"><span class="cap">Who is it for?</span><div class="chips" id="ngWho" style="flex-wrap:wrap">${ngWhoHTML()}</div></div>
-  <div id="ngNameW" style="display:none"><input class="nm-in" id="ngName" type="text" placeholder="Their first name" autocomplete="off" aria-label="Recipient name"></div>
-  <div class="fld" style="margin-top:14px"><span class="cap">Who joins?</span><div class="chips" id="ngJoin" style="flex-wrap:wrap">${ngJoinHTML()}</div><p class="sub" style="font-size:13px;margin-top:8px">Others join with a link. No app needed.</p></div>
-  <div class="fld" style="margin-top:14px"><span class="cap">Birthday (optional, for a reminder)</span><input class="nm-in" id="ngDate" type="date" style="font-size:17px" aria-label="Birthday"></div>
-  <button class="btn block" id="ngGo" style="margin-top:18px" data-act="ngGo">${ic('send')} Create group</button>`);
-};
-A.ngWho=id=>{NG.who=id;NG.join=NG.join.filter(x=>x!==id);if(id!=='other'&&NG.join.length===0)NG.join=S.friends.filter(x=>x!==id).slice(0,2);$('#ngWho').innerHTML=ngWhoHTML();$('#ngJoin').innerHTML=ngJoinHTML();$('#ngNameW').style.display=id==='other'?'block':'none';ngCheck();if(id==='other')setTimeout(()=>{const i=$('#ngName');i&&i.focus({preventScroll:true})},50)};
-A.ngJoin=id=>{const i=NG.join.indexOf(id);if(i>=0)NG.join.splice(i,1);else NG.join.push(id);$('#ngJoin').innerHTML=ngJoinHTML()};
-A.ngGo=()=>{
-  const app=NG.who!=='other';
-  let n=app?getF(NG.who).n:NG.name.trim().replace(/\s+/g,' ');if(!n)return;n=n[0].toUpperCase()+n.slice(1);
-  const mem=[{n:'You',c:'#FFC83D'},...NG.join.map(id=>({n:getF(id).n,c:getF(id).c}))];
-  if(mem.length<3)mem.push({n:'Sam',c:'#B9A4FF'});
-  const d=dayDiff(NG.date);
-  const g={id:'g'+GROUPS.length,n,t:`Gift for ${n}`,app,fid:app?NG.who:null,days:d||0,mem,tab:'ideas',votes:{},chosen:null,paid:{},
-    msgs:[{sys:`You created a group gift for ${n}.`},{w:mem[1].n,t:app?`Nice. ${n}'s profile already tells us a lot.`:`Great idea. I will answer the questions about ${n}.`}]};
-  if(!app)mem.slice(1,-1).forEach((m,i)=>{g.votes[m.n]=i%2?['a','b','a']:['a','a','b']});
-  if(!app&&Object.keys(g.votes).length)g.msgs.push({sys:`GiftWise collated ${Object.keys(g.votes).length} of ${mem.length} answers about ${n}.`});
-  GROUPS.push(g);GR=g;
-  closeSheet();renderHome();renderFriends();drawGroup();go('s-group');
-  toast(g.days?`Group created. Reminder set for ${n}'s birthday`:'Group created');
-};
-function appIdeas(f,recs){
-  return `
-  <div class="grp" style="cursor:default"><div class="row"><div class="grow"><b class="h3">Picks from ${f.n}'s profile</b><p style="font-size:14px">${f.n} shares ${f.likes.length} loves with friends. No questions needed.</p></div></div><div class="chips" style="margin-top:10px">${f.likes.map(tagPill).join('')}</div></div>
-  <h3 class="sec">Picks for ${f.n}</h3><p class="sub" style="margin:-4px 0 4px">Ranked by ${f.n}'s profile.</p>
-  ${recs.map(x=>`<div class="sm-row" style="${GR.chosen===x.it.id?'background:var(--mint)':''}"><button class="row grow" style="min-width:0" data-act="item" data-arg="${x.it.id}">${itemArt(x.it)}<span class="grow" style="padding:8px 0"><b>${x.it.n}</b><br><span class="sub" style="font-size:13px;color:inherit">${sek(x.it.p)}, ${x.it.mk}</span><br><span class="mt" style="font-size:12px;margin-top:4px">${pctG(x.s)}% match</span></span></button><button class="btn sm ${GR.chosen===x.it.id?'ghost':''}" data-act="gPick" data-arg="${x.it.id}">${GR.chosen===x.it.id?'Picked':'Pick'}</button></div>`).join('')}`;
-}
 
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-act]');if(!t)return;
-  const fn=A[t.dataset.act];if(fn)fn(t.dataset.arg,t,e);
-});
-document.addEventListener('input',e=>{if(e.target.id==='bud'){G.budget=+e.target.value;$('#budv').textContent=sek(G.budget)}});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeSheet();
-  if(e.target.id==='chatin'&&e.key==='Enter'){A.gSend();return}
-  if(e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowLeft'?-1:1;if(cur==='s-sw1'&&deck1)deck1.swipe(d);if(cur==='s-sw2'&&deck2)deck2.swipe(d)}
-});
-
-drawWelcome();
+(function(){
+  $('#brand').innerHTML=logo()+'<span>GiftWise</span>';
+  const mk=(t,tf,cls,extra='')=>{const d=TAGS[t];return `<div class="mini fl ${cls}" style="transform:${tf}">${tagArt(t)}<b>${d.t}</b>${extra}</div>`};
+  $('#fan').innerHTML=mk('ceramics','translate(-84px,16px) rotate(-14deg)','d2')+mk('coffee','translate(86px,26px) rotate(15deg)','d3')+mk('plants','translate(0,-10px) rotate(3deg)','');
+  $('#fan .mini:last-child').style.zIndex=3;
+})();
 })();
 </script>
 </body>
