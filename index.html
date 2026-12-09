@@ -287,6 +287,15 @@ input[type=range]{width:100%;accent-color:var(--ribbon);height:32px}
   .h1{font-size:32px}
   .meta h3{font-size:24px}
 }
+
+/* mobile robustness */
+html,body{overscroll-behavior:none}
+@supports(height:100dvh){html,body{height:100dvh}}
+#phone,.scr,.body,.fld{min-width:0;max-width:100%}
+.body{overflow-x:hidden;touch-action:pan-y}
+.nm-in{display:block;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+select.nm-in{padding:0 36px 0 14px;font-size:18px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23161A33' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+.dsel{display:flex;gap:10px}.dsel select.nm-in{flex:1;width:auto;min-width:0}.dsel select.nm-in:last-child{flex:.6}
 </style>
 </head>
 <body>
@@ -548,7 +557,8 @@ function closeSheet(){$('#sw').classList.remove('on')}
 const days=d=>`<span class="days ${d<=7?'hot':''}">in ${d} days</span>`;
 const slug=n=>n.toLowerCase().replace(/[^a-z]/g,'')||'friend';
 const friendTags=p=>p.told?p.told.ans.flatMap((o,i)=>LQ[i][o].tags):[];
-const dayDiff=d=>{if(!d)return 0;const n=Math.ceil((new Date(d+'T00:00:00')-new Date())/864e5);return n>0?n:0};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dayDiff=(m,d)=>{if(!m||!d)return 0;const t=new Date();t.setHours(0,0,0,0);let x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d);return Math.round((x-t)/864e5)||0};
 
 /* ---------- matching ---------- */
 function score(it,w,dis,brief,jit=0){
@@ -624,7 +634,7 @@ function openPerson(id){
 }
 
 /* ---------- gift flow: describe, ask, match ---------- */
-let D={pid:null,name:'',rel:'Friend',likes:[],occ:'Birthday',budget:500,date:'',seed:0};
+let D={pid:null,name:'',rel:'Friend',likes:[],occ:'Birthday',budget:500,m:0,dd:0,seed:0};
 let FQ={by:'Sam',tok:0};
 function shell(back,title,html){
   $('#s-gen').innerHTML=`<div class="topbar"><button class="iconbtn" data-act="${back}" aria-label="Back">${ic('back')}</button><span>${title}</span><span style="width:44px"></span></div><div class="body" id="genbody">${html}</div>`;
@@ -632,7 +642,7 @@ function shell(back,title,html){
 const stepCap=(n,t)=>`<p class="cap" style="margin-bottom:6px">Step ${n} of 3 · ${t}</p>`;
 function openGen(id){
   const p=id&&P(id);
-  D=p?{pid:p.id,name:p.n,rel:p.rel,likes:p.likes.slice(0,3),occ:'Birthday',budget:500,date:'',seed:0}:{pid:null,name:'',rel:'Friend',likes:[],occ:'Birthday',budget:500,date:'',seed:0};
+  D=p?{pid:p.id,name:p.n,rel:p.rel,likes:p.likes.slice(0,3),occ:'Birthday',budget:500,m:0,dd:0,seed:0}:{pid:null,name:'',rel:'Friend',likes:[],occ:'Birthday',budget:500,m:0,dd:0,seed:0};
   drawDescribe();go('s-gen');
 }
 const chipsFor=(key,opts)=>`<div class="chips">${opts.map(o=>`<button class="chip ${D[key]===o?'on':''}" data-act="dset" data-arg="${key}:${o}">${o}</button>`).join('')}</div>`;
@@ -647,7 +657,7 @@ function drawDescribe(){
   <div class="fld"><span class="cap">What are they into? Pick up to 3</span><div class="chips" id="dLikes" style="flex-wrap:wrap">${likeChips()}</div></div>
   <div class="fld"><span class="cap">The occasion</span>${chipsFor('occ',OCC)}</div>
   <div class="fld"><span class="cap">Budget</span><div class="bud" id="budv">${sek(D.budget)}</div><input type="range" id="bud" min="100" max="1500" step="50" value="${D.budget}" aria-label="Budget"></div>
-  ${p&&p.days?'':`<div class="fld"><span class="cap">Birthday (optional, for a reminder)</span><input class="nm-in" id="dDate" type="date" style="font-size:17px" value="${D.date}" aria-label="Birthday"></div>`}
+  ${p&&p.days?'':`<div class="fld"><span class="cap">Birthday (optional, for a reminder)</span><div class="dsel"><select class="nm-in" id="dMonth" aria-label="Month"><option value="0">Month</option>${MONTHS.map((n,i)=>`<option value="${i+1}" ${D.m===i+1?'selected':''}>${n}</option>`).join('')}</select><select class="nm-in" id="dDay" aria-label="Day"><option value="0">Day</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${D.dd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div></div>`}
   <button class="btn block" id="dGo" style="margin-top:26px" data-act="dGo" ${D.name.trim()&&D.likes.length?'':'disabled'}>Next: ask a close friend ${ic('chev')}</button>`);
 }
 function dCheck(){const b=$('#dGo');if(b)b.disabled=!(D.name.trim()&&D.likes.length)}
@@ -656,10 +666,10 @@ function commitPerson(){
   const nm=D.name.trim().replace(/\s+/g,' ');const n=nm[0].toUpperCase()+nm.slice(1);
   if(!p){
     const cols=['#62A8FF','#B9A4FF','#FF9EC0','#2FD6A3','#FFC83D'];
-    p={id:'p'+(S.people.length+1),n,c:cols[S.people.length%cols.length],rel:D.rel,days:dayDiff(D.date),likes:[],dis:[],told:null,facts:[],gifts:[]};
+    p={id:'p'+(S.people.length+1),n,c:cols[S.people.length%cols.length],rel:D.rel,days:dayDiff(D.m,D.dd),likes:[],dis:[],told:null,facts:[],gifts:[]};
     S.people.push(p);D.pid=p.id;
     if(p.days)toast(`Reminder set: we ping you before ${n}'s birthday`);
-  }else{p.rel=D.rel;if(D.date&&!p.days)p.days=dayDiff(D.date)}
+  }else{p.rel=D.rel;if(D.m&&D.dd&&!p.days)p.days=dayDiff(D.m,D.dd)}
   p.likes=D.likes.slice();p.occ=D.occ;
   renderHome();renderPeople();
   return p;
@@ -798,7 +808,7 @@ A.person=id=>openPerson(id);
 A.gen=id=>{closeSheet();openGen(id||null)};
 A.who=()=>openSheet(`<h2 class="h2" style="margin-bottom:6px">Who is the gift for?</h2><p class="sub" style="margin-bottom:12px">Pick someone you saved or describe someone new.</p>${S.people.map(p=>`<button class="rc" data-act="gen" data-arg="${p.id}">${av(p.n,p.c)}<span class="grow"><span class="nm">${p.n}</span><br><span class="ps">${p.rel}${p.days?', birthday in '+p.days+' days':''}</span></span>${ic('chev')}</button>`).join('')}<button class="rc" data-act="gen" data-arg=""><span class="av" style="background:#fff;border:2px dashed var(--ink)">+</span><span class="grow"><span class="nm">Someone new</span><br><span class="ps">Describe them in a few taps</span></span>${ic('chev')}</button>`);
 A.genBack=()=>{go('s-main');renderHome();renderPeople()};
-A.dset=a=>{const [k,...v]=a.split(':');D[k]=v.join(':');const n=$('#dName'),dt=$('#dDate');if(n)D.name=n.value;if(dt)D.date=dt.value;drawDescribe()};
+A.dset=a=>{const [k,...v]=a.split(':');D[k]=v.join(':');const n=$('#dName');if(n)D.name=n.value;drawDescribe()};
 A.dLike=t=>{const i=D.likes.indexOf(t);if(i>=0)D.likes.splice(i,1);else if(D.likes.length<3)D.likes.push(t);else toast('Up to 3, to keep matches sharp');$('#dLikes').innerHTML=likeChips();dCheck()};
 A.dGo=()=>{if(!D.name.trim()||!D.likes.length)return;commitPerson();drawAsk()};
 A.dBack=()=>{if(cur==='s-gen')drawDescribe()};
@@ -825,13 +835,14 @@ document.addEventListener('input',e=>{
   const id=e.target.id;
   if(id==='nameIn'){const v=e.target.value.trim();const a=$('#nameAv');a.textContent=v?v[0].toUpperCase():'?';a.classList.add('pop');setTimeout(()=>a.classList.remove('pop'),160);$('#nameGo').disabled=!v}
   if(id==='dName'){D.name=e.target.value;dCheck()}
-  if(id==='dDate')D.date=e.target.value;
   if(id==='bud'){D.budget=+e.target.value;$('#budv').textContent=sek(D.budget)}
 });
 document.addEventListener('keydown',e=>{
   if(e.target.id==='nameIn'&&e.key==='Enter'){e.preventDefault();A.nameGo();return}
   if(e.key==='Escape')closeSheet();
 });
+
+document.addEventListener('change',e=>{if(e.target.id==='dMonth')D.m=+e.target.value;if(e.target.id==='dDay')D.dd=+e.target.value});
 
 /* swipe down to close bottom sheets */
 (function(){
